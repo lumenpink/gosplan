@@ -1,0 +1,39 @@
+# GOSPLAN v1.0.0 — Regras Estratégicas (rules.toml)
+
+[rules.GOSPLAN-001]
+name = "TICKET-REQUIRED-BEFORE-ACTION"
+severity = "error"
+scope = "git"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-001"
+description = "Every commit must reference an active ticket tag (ref #<id> or closes #<id>)"
+script = '''
+local commits = gost.git_commits(1)
+if #commits > 0 then
+    local header = commits[1].header or ""
+    if not (header:match("%(ref #%d+") or header:match("%(closes #%d+")) then
+        return false, "ERR_TICKET_TAG_MISSING", { header = header }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-001.messages]
+ERR_TICKET_TAG_MISSING = "Commit header '{header}' does not reference an active ticket tag"
+
+[rules.GOSPLAN-002]
+name = "DD-TDD-PHASE-DISCIPLINE"
+severity = "error"
+scope = "git"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-002"
+description = "Commits must declare the explicit DD-TDD phase (ph3 to ph9)"
+script = '''
+local commits = gost.git_commits(1)
+if #commits > 0 then
+    local header = commits[1].header or ""
+    if not header:match("%- ph%d+%)") then
+        return false, "ERR_PHASE_TAG_MISSING", { header = header }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-002.messages]
+ERR_PHASE_TAG_MISSING = "Commit header '{header}' lacks the canonical DD-TDD phase tag (e.g. - ph5)"

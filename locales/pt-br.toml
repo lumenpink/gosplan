@@ -1,0 +1,9 @@
+# GOSPLAN v1.0.0 — Catálogo de Localização em Português Brasileiro
+
+[rules.GOSPLAN-001]
+description = "Todo commit deve obrigatoriamente referenciar uma tag de ticket ativo"
+messages.ERR_TICKET_TAG_MISSING = "Cabeçalho do commit '{header}' não referencia uma tag de ticket ativo"
+
+[rules.GOSPLAN-002]
+description = "Commits devem declarar a fase explícita do ciclo DD-TDD (- ph3 a ph9)"
+messages.ERR_PHASE_TAG_MISSING = "Cabeçalho do commit '{header}' não declara a fase canônica DD-TDD"
