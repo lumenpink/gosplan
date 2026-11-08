@@ -17,3 +17,37 @@ inherits_from:
 ## 1. Escopo e Propósito
 O **GOSPLAN** define as diretrizes estratégicas plurianuais de desenvolvimento de software, a filosofia metodológica orientada a testes e documentação e os protocolos canônicos de ciclo de vida para todo o ecossistema.
 Subordina-se estritamente à Metanorma Fundamental GOST v3.0.0.
+
+---
+
+## 2. A Regra de Ouro do GOSPLAN: Registro Prévio Universal de Tickets
+1. **Antecedência Obrigatória:** Toda e qualquer alteração de código ou documentação é estritamente precedida por um ticket aberto na forja canônica.
+2. **Totalidade Prévia nos Planos:** Em qualquer plano que envolva mais de uma etapa ou entrega, **o primeiro passo executório mandatório é criar e registrar na forja a totalidade dos tickets que compõem o plano completo**, antes de codificar ou alterar a primeira linha do primeiro ticket.
+3. **Proibição de Tickets Ad-hoc Tardios:** É vedado avançar planos operacionais gerando tickets "sob demanda" durante o percurso. Todos os tickets devem existir como entidades públicas rastreáveis desde o momento zero da aprovação do plano.
+
+---
+
+## 3. O Ciclo Metodológico GOST DD-TDD (9 Fases)
+
+Todo ciclo de desenvolvimento segue o fluxo ordinal obrigatório:
+
+1. **Fase 1 (Ticket):** Abertura do ticket na forja documentando contexto e requisitos.
+2. **Fase 2 (Branch):** Criação de branch dedicada isolada vinculada ao ID do ticket (`<tipo>/<id>-<descricao>`).
+3. **Fase 3 (Doc/Spec):** Elaboração da especificação técnica formal em `docs/specs/` antes de qualquer código de produção.
+4. **Fase 4 (Red Test):** Criação de teste automatizado comprovadamente falho que ateste a ausência da funcionalidade.
+5. **Fase 5 (Green Implement):** Implementação do código estritamente necessário para fazer os testes passarem.
+6. **Fase 6 (Refactor):** Melhoria da legibilidade, performance e desacoplamento com testes 100% verdes.
+7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida.
+8. **Fase 8 (Fast Local Hygiene):** Execução de formatadores determinísticos (`fmt --check`) e linters estáticos (`-D warnings`).
+9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório (`[Resumo]`, `[Solução]`, `[Validação]`) com tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue.
+
+---
+
+## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
+
+A gênese de qualquer novo projeto no ecossistema obedece ao seguinte rito canônico:
+1. **Passo 1:** Criação do repositório remoto vazio na forja.
+2. **Passo 2:** Abertura imediata do Ticket #1 (`chore(init): constituir anatomia inicial e genesis do repositorio`).
+3. **Passo 3:** Clone local e checkout da branch `chore/1-...`.
+4. **Passo 4:** Criação da anatomia essencial (`README.md` $\le 50$ linhas, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/config`).
+5. **Passo 5:** Fechamento via Fase 9 com Laudo Textual e merge na branch principal (`main`).
