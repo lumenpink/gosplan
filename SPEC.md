@@ -33,13 +33,13 @@ Todo ciclo de desenvolvimento segue o fluxo ordinal obrigatório:
 
 1. **Fase 1 (Ticket):** Abertura do ticket na forja documentando contexto e requisitos.
 2. **Fase 2 (Branch):** Criação de branch dedicada isolada vinculada ao ID do ticket (`<tipo>/<id>-<descricao>`).
-3. **Fase 3 (Doc/Spec):** Elaboração da especificação técnica formal em `docs/specs/` antes de qualquer código de produção.
+3. **Fase 3 (Doc/Spec):** Atualização da documentação viva e permanente do repositório (`docs/` e `README.md`) refletindo o novo estado ou capacidade pretendida, antes de qualquer código de produção. É estritamente vedada a criação de arquivos incrementais efêmeros de especificação por ticket no sistema de arquivos do repositório (ex.: `docs/specs/<id>-...md`). A especificação técnica contextual do ticket é registrada no corpo do commit da Fase 3 (`ref #<id> - ph3`) e como comentário oficial no ticket na forja.
 4. **Fase 4 (Red Test):** Criação de teste automatizado comprovadamente falho que ateste a ausência da funcionalidade.
 5. **Fase 5 (Green Implement):** Implementação do código estritamente necessário para fazer os testes passarem.
 6. **Fase 6 (Refactor):** Melhoria da legibilidade, performance e desacoplamento com testes 100% verdes.
 7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida.
 8. **Fase 8 (Fast Local Hygiene):** Execução de formatadores determinísticos (`fmt --check`) e linters estáticos (`-D warnings`).
-9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório (`[Resumo]`, `[Solução]`, `[Validação]`) com tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue.
+9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório estruturado (`[Resumo]:`, `[Solução e Alterações]:`, `[Decisões Recusadas]:` detalhando trade-offs e alternativas descartadas, `[Validação]:`) com tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue na forja com a postagem integral do Laudo.
 
 ---
 
