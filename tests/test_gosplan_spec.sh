@@ -31,6 +31,8 @@ check "3. Verificando definição da Regra de Ouro (Registro Prévio)" grep -qi 
 check "4. Verificando especificação das 9 fases do DD-TDD" grep -qi "Ciclo Metodológico GOST DD-TDD (9 Fases)" "$SPEC_FILE"
 check "5. Verificando Protocolo do Dia Zero (Ticket #1)" grep -qi "Protocolo do Dia Zero" "$SPEC_FILE"
 check "6. Verificando Diretriz Estratégica de Conteinerização Universal" grep -qi "Conteinerização Universal de Serviços" "$SPEC_FILE"
+check "7. Verificando proibição de specs incrementais em docs/specs" grep -qi "vedada a criação de arquivos incrementais efêmeros de especificação" "$SPEC_FILE"
+check "8. Verificando exigência de Decisões Recusadas no Laudo" grep -qi "Decisões Recusadas" "$SPEC_FILE"
 
 # Mutação: ausência de registro prévio deve falhar
 check "6. [MUTAÇÃO] Testando sensibilidade à ausência de registro prévio" python3 -c '
@@ -46,6 +48,14 @@ with open("'$SPEC_FILE'") as f:
 assert "Conteinerização Universal de Serviços" in text
 assert "compatíveis com OCI" in text
 assert "Proibição de Daemons Nativos no Host" in text
+'
+
+# Mutação: ausência de Decisões Recusadas deve falhar
+check "8. [MUTAÇÃO] Testando sensibilidade a Decisões Recusadas" python3 -c '
+with open("'$SPEC_FILE'") as f:
+    text = f.read()
+assert "Decisões Recusadas" in text
+assert "vedada a criação de arquivos incrementais efêmeros de especificação" in text
 '
 
 echo "================================================================="
