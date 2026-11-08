@@ -30,6 +30,7 @@ check "2. Verificando subordinação à GOST v3.0.0" grep -q "standard: \"gost\"
 check "3. Verificando definição da Regra de Ouro (Registro Prévio)" grep -qi "Registro Prévio Universal" "$SPEC_FILE"
 check "4. Verificando especificação das 9 fases do DD-TDD" grep -qi "Ciclo Metodológico GOST DD-TDD (9 Fases)" "$SPEC_FILE"
 check "5. Verificando Protocolo do Dia Zero (Ticket #1)" grep -qi "Protocolo do Dia Zero" "$SPEC_FILE"
+check "6. Verificando Diretriz Estratégica de Conteinerização Universal" grep -qi "Conteinerização Universal de Serviços" "$SPEC_FILE"
 
 # Mutação: ausência de registro prévio deve falhar
 check "6. [MUTAÇÃO] Testando sensibilidade à ausência de registro prévio" python3 -c '
