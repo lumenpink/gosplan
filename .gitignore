@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Antigravity CLI and IDE artifacts
+.antigravity/*
+!.antigravity/rules.md
+
+# Compiled GOST cache
+.gost/*
+!.gost/metadata.json
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Temporary files, caches, logs
+compliance_report.txt
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+
+# Node / JS artifacts (se houver ferramentas de build)
+node_modules/
+dist/
+.cache/
+.antigravity/
