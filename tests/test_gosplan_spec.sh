@@ -39,6 +39,15 @@ with open("'$SPEC_FILE'") as f:
 assert "primeiro passo executório mandatório é criar e registrar na forja a totalidade dos tickets" in text
 '
 
+# Mutação: ausência de conteinerização universal deve falhar
+check "7. [MUTAÇÃO] Testando sensibilidade à conteinerização universal" python3 -c '
+with open("'$SPEC_FILE'") as f:
+    text = f.read()
+assert "Conteinerização Universal de Serviços" in text
+assert "compatíveis com OCI" in text
+assert "Proibição de Daemons Nativos no Host" in text
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
