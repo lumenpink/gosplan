@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **contract:** formalizar contratos openapi 3.1 type-first e gestao de schemas em docs/external (closes #6)
 - **ddtdd:** aprimorar fasedoc viva e laudo com decisoes recusadas (closes #5)
 - **norma:** formalizar diretriz de conteinerizacao universal de servicos (closes #4)
 - **rules:** criar rules.toml estrategico com validadores lua GOSPLAN-001 a 999 (closes #3)
