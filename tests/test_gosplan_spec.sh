@@ -33,6 +33,10 @@ check "5. Verificando Protocolo do Dia Zero (Ticket #1)" grep -qi "Protocolo do 
 check "6. Verificando Diretriz Estratégica de Conteinerização Universal" grep -qi "Conteinerização Universal de Serviços" "$SPEC_FILE"
 check "7. Verificando proibição de specs incrementais em docs/specs" grep -qi "vedada a criação de arquivos incrementais efêmeros de especificação" "$SPEC_FILE"
 check "8. Verificando exigência de Decisões Recusadas no Laudo" grep -qi "Decisões Recusadas" "$SPEC_FILE"
+check "9. Verificando Governança de Contratos OpenAPI 3.1 Type-First" grep -qi "Governança Estratégica de Contratos de API" "$SPEC_FILE"
+check "10. Verificando exigência de docs/openapi.yaml para provedores" grep -qF "docs/openapi.yaml" "$SPEC_FILE"
+check "11. Verificando exigência de docs/external para consumidores" grep -qi "docs/external/<provedor>.yaml" "$SPEC_FILE"
+check "12. Verificando mandato de fail-fast e deny_unknown_fields" grep -qi "deny_unknown_fields" "$SPEC_FILE"
 
 # Mutação: ausência de registro prévio deve falhar
 check "6. [MUTAÇÃO] Testando sensibilidade à ausência de registro prévio" python3 -c '
@@ -56,6 +60,16 @@ with open("'$SPEC_FILE'") as f:
     text = f.read()
 assert "Decisões Recusadas" in text
 assert "vedada a criação de arquivos incrementais efêmeros de especificação" in text
+'
+
+# Mutação: ausência de governança OpenAPI e docs/external deve falhar
+check "9. [MUTAÇÃO] Testando sensibilidade à Governança OpenAPI e docs/external" python3 -c '
+with open("'$SPEC_FILE'") as f:
+    text = f.read()
+assert "Governança Estratégica de Contratos de API" in text
+assert "docs/openapi.yaml" in text
+assert "docs/external/<provedor>.yaml" in text
+assert "deny_unknown_fields" in text
 '
 
 echo "================================================================="
