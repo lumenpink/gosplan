@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Features
+- **rules:** refatorar rules.toml estrategico com escopos e validadores lk de ciclo (closes #8)
+
 - **spec:** formalizar a tipologia dos 3 ciclos (full, short, chore) vinculados aos escopos (closes #7)
 
 - **contract:** formalizar contratos openapi 3.1 type-first e gestao de schemas em docs/external (closes #6)
