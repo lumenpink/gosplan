@@ -5,5 +5,14 @@ description = "Todo commit deve obrigatoriamente referenciar uma tag de ticket a
 messages.ERR_TICKET_TAG_MISSING = "Cabeçalho do commit '{header}' não referencia uma tag de ticket ativo"
 
 [rules.GOSPLAN-002]
-description = "Commits devem declarar a fase explícita do ciclo DD-TDD (- ph3 a ph9)"
+description = "Commits em ciclos full e short devem declarar a fase explícita do ciclo DD-TDD (- ph3 a ph9)"
 messages.ERR_PHASE_TAG_MISSING = "Cabeçalho do commit '{header}' não declara a fase canônica DD-TDD"
+
+[rules.GOSPLAN-003]
+description = "Commits de encerramento da Fase 9 devem conter laudo estruturado de no mínimo 15 linhas e seções obrigatórias"
+messages.ERR_PHASE9_BODY_TOO_SHORT = "Corpo do commit de encerramento da Fase 9 muito curto ({lines} linhas, mínimo de 15 linhas exigido)"
+messages.ERR_PHASE9_SECTIONS_MISSING = "Corpo do commit da Fase 9 sem seções obrigatórias ([Resumo]:, [Solução]:, [Decisões Recusadas]:, [Validação]:)"
+
+[rules.GOSPLAN-004]
+description = "Higiene de documentação viva: é vedada a existência de arquivos incrementais efêmeros em docs/specs/"
+messages.ERR_EPHEMERAL_SPECS_FORBIDDEN = "Violação de documentação viva: encontrados {count} arquivos de especificação em docs/specs/. Specs devem residir em docs/ permanente ou nos comentários dos tickets."
