@@ -11,10 +11,10 @@ description = "Commits em ciclos full ou short devem declarar explicitamente a f
 ERR_PHASE_TAG_MISSING = "O cabeçalho do commit '{header}' não contém a tag de fase canônica do DD-TDD (ex.: - ph5)"
 
 [rules.GOSPLAN-003]
-description = "Commits de fechamento (Fase 9) devem conter laudo estruturado com seções obrigatórias e extensão mínima de 15 linhas"
+description = "Commits de fechamento (Fase 9) devem conter laudo estruturado com seções obrigatórias ([Summary]:, [Solution]:, [Rejected Decisions]:, [Validation]:) e extensão mínima de 15 linhas"
 [rules.GOSPLAN-003.messages]
 ERR_PHASE9_BODY_TOO_SHORT = "O corpo do commit de fechamento da Fase 9 é muito curto ({lines} linhas, mínimo exigido é 15 linhas)"
-ERR_PHASE9_SECTIONS_MISSING = "O corpo do commit da Fase 9 não contém uma ou mais seções obrigatórias: [Resumo]:, [Solução]:, [Decisões Recusadas]:, [Validação]:"
+ERR_PHASE9_SECTIONS_MISSING = "O corpo do commit da Fase 9 não contém uma ou mais seções obrigatórias: [Summary]:, [Solution]:, [Rejected Decisions]:, [Validation]:"
 
 [rules.GOSPLAN-004]
 description = "Branches de trabalho devem seguir a convenção de ticket dedicado (tipo/<id>-descricao)"

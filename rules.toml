@@ -59,10 +59,11 @@ if #commits > 0 then
         if lines < 15 then
             return false, "ERR_PHASE9_BODY_TOO_SHORT", { lines = lines }
         end
-        if not (body:match("%[Resumo%]:") 
-            and body:match("%[Solu[çc][ãa]o") 
-            and body:match("%[Decis[õo]es Recusadas%]:") 
-            and body:match("%[Valida[çc][ãa]o%]:")) then
+        local has_summary = body:match("%[Summary%]:") or body:match("%[Resumo%]:")
+        local has_solution = body:match("%[Solution%]:") or body:match("%[Solu[çc][ãa]o")
+        local has_rejected = body:match("%[Rejected Decisions%]:") or body:match("%[Decis[õo]es Recusadas%]:")
+        local has_validation = body:match("%[Validation%]:") or body:match("%[Valida[çc][ãa]o%]:")
+        if not (has_summary and has_solution and has_rejected and has_validation) then
             return false, "ERR_PHASE9_SECTIONS_MISSING", {}
         end
     end
@@ -71,7 +72,7 @@ return true
 '''
 [rules.GOSPLAN-003.messages]
 ERR_PHASE9_BODY_TOO_SHORT = "Phase 9 closing commit body is too short ({lines} lines, minimum required is 15 lines)"
-ERR_PHASE9_SECTIONS_MISSING = "Phase 9 closing commit body missing one or more required sections: [Resumo]:, [Solução]:, [Decisões Recusadas]:, [Validação]:"
+ERR_PHASE9_SECTIONS_MISSING = "Phase 9 closing commit body missing one or more required sections: [Summary]:, [Solution]:, [Rejected Decisions]:, [Validation]:"
 
 [rules.GOSPLAN-004]
 name = "BRANCH-DEDICATED-TICKET"
