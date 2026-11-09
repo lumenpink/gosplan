@@ -41,6 +41,9 @@ check "9. Verificando Governança de Contratos OpenAPI 3.1 Type-First" grep -qi 
 check "10. Verificando exigência de docs/openapi.yaml para provedores" grep -qF "docs/openapi.yaml" "$SPEC_FILE"
 check "11. Verificando exigência de docs/external para consumidores" grep -qi "docs/external/<provedor>.yaml" "$SPEC_FILE"
 check "12. Verificando mandato de fail-fast e deny_unknown_fields" grep -qi "deny_unknown_fields" "$SPEC_FILE"
+check "13. Verificando Diretriz de Topologia Canônica docs/user e docs/dev" grep -qi "Topologia Canônica em \`docs/\`" "$SPEC_FILE"
+check "14. Verificando Princípio da Referência Unidirecional dev->user" grep -qi "Referência Unidirecional" "$SPEC_FILE"
+check "15. Verificando Proibição de Duplicação SSOT em site/" grep -qi "SSOT Única com Motores de SSG" "$SPEC_FILE"
 
 # Mutação: ausência de registro prévio deve falhar
 check "6. [MUTAÇÃO] Testando sensibilidade à ausência de registro prévio" python3 -c '

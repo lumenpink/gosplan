@@ -53,6 +53,8 @@ with open("'$LOC_FILE'", "rb") as f:
 
 for r_id in canon.keys():
     assert r_id in loc, f"Regra {r_id} ausente no locale"
+assert "GOSPLAN-005" in canon, "Regra GOSPLAN-005 ausente em rules.toml"
+assert canon["GOSPLAN-005"]["scope"] == "project", "GOSPLAN-005 deve ter scope project"
 '
 
 echo "================================================================="
