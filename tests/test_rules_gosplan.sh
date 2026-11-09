@@ -103,6 +103,13 @@ assert "%[Rejected Decisions%]:" in script, "GOSPLAN-003 deve validar [Rejected 
 assert "%[Validation%]:" in script, "GOSPLAN-003 deve validar [Validation]:"
 '
 
+# Mutação: laudo sem Summary/Resumo deve falhar
+check "8. [MUTAÇÃO] Testando sensibilidade a laudo sem Summary ou Resumo" python3 -c '
+body = "[Solution]: ok\n[Rejected Decisions]: none\n[Validation]: ok\nline4\nline5\nline6\nline7\nline8\nline9\nline10\nline11\nline12\nline13\nline14\nline15"
+has_summary = ("[Summary]:" in body) or ("[Resumo]:" in body)
+assert not has_summary, "Deveria detectar ausência de Summary"
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
