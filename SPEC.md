@@ -41,7 +41,7 @@ Aplica-se a qualquer alteração de código de produção, novas capacidades fun
 6. **Fase 6 (Refactor):** Melhoria da legibilidade, performance e desacoplamento com testes 100% verdes.
 7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida.
 8. **Fase 8 (Fast Local Hygiene):** Execução de formatadores determinísticos (`fmt --check`) e linters estáticos (`-D warnings`).
-9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório estruturado (`[Resumo]:`, `[Solução e Alterações]:` ou `[Solução]:`, `[Decisões Recusadas]:` detalhando trade-offs e alternativas descartadas, `[Validação]:`) com teto de $\ge 15$ linhas e tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue na forja com a postagem integral do Laudo.
+9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório estruturado (`[Summary]:` [ou `[Resumo]:`], `[Solution]:` [ou `[Solução]:`], `[Rejected Decisions]:` [ou `[Decisões Recusadas]:`] detalhando trade-offs e alternativas descartadas, `[Validation]:` [ou `[Validação]:`]) com teto de $\ge 15$ linhas e tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue na forja com a postagem integral do Laudo.
 
 ### 3.2 Ciclo Curto (*Short*): `docs`, `style`
 Aplica-se exclusivamente a alterações documentais, traduções, ajustes tipográficos e padronização visual de código. Por não envolver lógica de negócio, é isento de testes Red/Green e de mutação:
@@ -136,7 +136,7 @@ Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas
 | :--- | :--- | :--- | :--- |
 | **GOSPLAN-001** | `TICKET-REQUIRED-BEFORE-ACTION` | `commit-msg` | Referência obrigatória a ticket ativo (`ref #` ou `closes #`). |
 | **GOSPLAN-002** | `DD-TDD-PHASE-DISCIPLINE` | `commit-msg` | Tag explícita de fase do ciclo DD-TDD (`- ph<n>`). |
-| **GOSPLAN-003** | `PHASE-9-REPORT-MANDATORY` | `commit-msg` | Laudo de encerramento com seções Resumo, Solução, Decisões Recusadas e Validação ($\ge 15$ linhas). |
+| **GOSPLAN-003** | `PHASE-9-REPORT-MANDATORY` | `commit-msg` | Laudo com seções universais Summary, Solution, Rejected Decisions e Validation ($\ge 15$ linhas). |
 | **GOSPLAN-004** | `BRANCH-DEDICATED-TICKET` | `git-history` | Branch dedicada vinculada ao ticket (`type/<id>-description`). |
 | **GOSPLAN-005** | `LIVING-DOCS-NO-EPHEMERAL-SPECS` | `project` | Proibição de arquivos incrementais efêmeros de especificação em `docs/specs/`. |
 | **GOSPLAN-006** | `DOCS-TOPOLOGY-AND-SSOT` | `project` | Topologia `docs/user/` e `docs/dev/`, referência unidirecional e zero duplicação em `site/`. |
