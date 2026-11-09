@@ -1,22 +1,57 @@
-# GOSPLAN v1.0.0 — Catálogo de Localização em Português Brasileiro
+# GOSPLAN v1.0.0 — Catálogo de Tradução das Regras Estratégicas (pt-BR)
 
 [rules.GOSPLAN-001]
-description = "Todo commit deve obrigatoriamente referenciar uma tag de ticket ativo"
-messages.ERR_TICKET_TAG_MISSING = "Cabeçalho do commit '{header}' não referencia uma tag de ticket ativo"
+description = "Todo commit deve referenciar um ticket ativo através de tag de rastreabilidade (ref #<id> ou closes #<id>)"
+[rules.GOSPLAN-001.messages]
+ERR_TICKET_TAG_MISSING = "O cabeçalho do commit '{header}' não faz referência a uma tag de ticket ativo"
 
 [rules.GOSPLAN-002]
-description = "Commits em ciclos full e short devem declarar a fase explícita do ciclo DD-TDD (- ph3 a ph9)"
-messages.ERR_PHASE_TAG_MISSING = "Cabeçalho do commit '{header}' não declara a fase canônica DD-TDD"
+description = "Commits em ciclos full ou short devem declarar explicitamente a fase do DD-TDD (ex.: - ph3, - ph5, - ph9)"
+[rules.GOSPLAN-002.messages]
+ERR_PHASE_TAG_MISSING = "O cabeçalho do commit '{header}' não contém a tag de fase canônica do DD-TDD (ex.: - ph5)"
 
 [rules.GOSPLAN-003]
-description = "Commits de encerramento da Fase 9 devem conter laudo estruturado de no mínimo 15 linhas e seções obrigatórias"
-messages.ERR_PHASE9_BODY_TOO_SHORT = "Corpo do commit de encerramento da Fase 9 muito curto ({lines} linhas, mínimo de 15 linhas exigido)"
-messages.ERR_PHASE9_SECTIONS_MISSING = "Corpo do commit da Fase 9 sem seções obrigatórias ([Resumo]:, [Solução]:, [Decisões Recusadas]:, [Validação]:)"
+description = "Commits de fechamento (Fase 9) devem conter laudo estruturado com seções obrigatórias e extensão mínima de 15 linhas"
+[rules.GOSPLAN-003.messages]
+ERR_PHASE9_BODY_TOO_SHORT = "O corpo do commit de fechamento da Fase 9 é muito curto ({lines} linhas, mínimo exigido é 15 linhas)"
+ERR_PHASE9_SECTIONS_MISSING = "O corpo do commit da Fase 9 não contém uma ou mais seções obrigatórias: [Resumo]:, [Solução]:, [Decisões Recusadas]:, [Validação]:"
 
 [rules.GOSPLAN-004]
-description = "Higiene de documentação viva: é vedada a existência de arquivos incrementais efêmeros em docs/specs/"
-messages.ERR_EPHEMERAL_SPECS_FORBIDDEN = "Violação de documentação viva: encontrados {count} arquivos de especificação em docs/specs/. Specs devem residir em docs/ permanente ou nos comentários dos tickets."
+description = "Branches de trabalho devem seguir a convenção de ticket dedicado (tipo/<id>-descricao)"
+[rules.GOSPLAN-004.messages]
+ERR_BRANCH_NAME_INVALID = "A branch '{branch}' não é uma branch canônica de ticket (esperado tipo/<id>-descricao)"
 
 [rules.GOSPLAN-005]
-description = "Topologia canônica de documentação e higiene de SSOT: documentação reside em docs/user/ ou docs/dev/, e site/ não deve duplicar arquivos de conteúdo"
-messages.ERR_SITE_MD_DUPLICATION = "Violação de SSOT: arquivo markdown '{file}' encontrado diretamente em site/. Conteúdos de documentação devem residir estritamente em docs/ ou SPEC.md raiz."
+description = "Higiene de living docs: arquivos incrementais ou efêmeros de especificação em docs/specs/ são estritamente proibidos"
+[rules.GOSPLAN-005.messages]
+ERR_EPHEMERAL_SPECS_FORBIDDEN = "Violação de living docs: encontrados {count} arquivos de especificação efêmeros em docs/specs/. Especificações devem residir em docs/ permanente ou comentários de ticket."
+
+[rules.GOSPLAN-006]
+description = "Topologia canônica de documentação e SSOT: conteúdo em docs/user/ ou docs/dev/, referência unidirecional e zero duplicação em site/"
+[rules.GOSPLAN-006.messages]
+ERR_SITE_MD_DUPLICATION = "Violação de SSOT: arquivo markdown '{file}' encontrado diretamente em site/. O conteúdo documental deve residir estritamente em docs/ ou SPEC.md."
+
+[rules.GOSPLAN-007]
+description = "Todo repositório de produto deve fornecer um diretório de vitrine estática (site/)"
+[rules.GOSPLAN-007.messages]
+ERR_SITE_DIR_MISSING = "Diretório obrigatório de vitrine estática 'site/' não encontrado no repositório"
+
+[rules.GOSPLAN-008]
+description = "O repositório deve conter um banner institucional (assets/banner.png, site/assets/banner.png ou banner.png)"
+[rules.GOSPLAN-008.messages]
+ERR_BANNER_MISSING = "Banner institucional do produto ausente (esperado em assets/banner.png, site/assets/banner.png ou banner.png)"
+
+[rules.GOSPLAN-009]
+description = "A esteira de integração contínua deve residir em arquivo hermético único (.forgejo/workflows/ci.yml)"
+[rules.GOSPLAN-009.messages]
+ERR_CI_WORKFLOW_MISSING = "Arquivo único da esteira de CI '.forgejo/workflows/ci.yml' não encontrado"
+
+[rules.GOSPLAN-010]
+description = "Topologia de documentação multilíngue organizada em subdiretórios canônicos de idioma (/<lang>/) com roteamento de fallback"
+[rules.GOSPLAN-010.messages]
+ERR_I18N_TOPOLOGY_INVALID = "Topologia de documentação multilíngue viola o padrão de diretórios canônicos"
+
+[rules.GOSPLAN-011]
+description = "Forja primária canônica única; espelhos remotos com push bloqueado e contribuições de terceiros quarentenadas em inbox/"
+[rules.GOSPLAN-011.messages]
+ERR_REMOTE_MIRROR_PUSH_ACTIVE = "O espelho remoto '{remote}' deve ter a URL de push bloqueada (política de quarentena)"
