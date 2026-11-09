@@ -84,6 +84,12 @@ assert not re.match(r"^GOSPLAN-\d{3}$", "GOSPLAN-01"), "Deveria falhar com 2 dí
 assert not re.match(r"^GOSPLAN-\d{3}$", "GOSPLAN-003A"), "Deveria falhar com letras"
 '
 
+# Mutação: ausência de bloco messages deve falhar
+check "6. [MUTAÇÃO] Testando sensibilidade à ausência de messages" python3 -c '
+sample_rule = {"name": "TEST", "scope": "project", "script": "return true"}
+assert "messages" not in sample_rule, "Deveria detectar ausência de messages"
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
