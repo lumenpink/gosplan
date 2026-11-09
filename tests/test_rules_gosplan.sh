@@ -90,6 +90,19 @@ sample_rule = {"name": "TEST", "scope": "project", "script": "return true"}
 assert "messages" not in sample_rule, "Deveria detectar ausência de messages"
 '
 
+check "7. Verificando suporte universal aos tokens de laudo em inglês em GOSPLAN-003" python3 -c '
+import tomllib
+
+with open("'$RULES_TOML'", "rb") as f:
+    rules = tomllib.load(f).get("rules", {})
+
+script = rules["GOSPLAN-003"]["script"]
+assert "%[Summary%]:" in script, "GOSPLAN-003 deve validar [Summary]:"
+assert "%[Solution%]:" in script or "%[Solution" in script, "GOSPLAN-003 deve validar [Solution]:"
+assert "%[Rejected Decisions%]:" in script, "GOSPLAN-003 deve validar [Rejected Decisions]:"
+assert "%[Validation%]:" in script, "GOSPLAN-003 deve validar [Validation]:"
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
