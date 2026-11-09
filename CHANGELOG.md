@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Features
+- **spec:** formalizar a tipologia dos 3 ciclos (full, short, chore) vinculados aos escopos (closes #7)
+
 - **contract:** formalizar contratos openapi 3.1 type-first e gestao de schemas em docs/external (closes #6)
 - **ddtdd:** aprimorar fasedoc viva e laudo com decisoes recusadas (closes #5)
 - **norma:** formalizar diretriz de conteinerizacao universal de servicos (closes #4)
