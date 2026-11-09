@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# 🧪 [TESTE] Validação do rules.toml e Locales do GOSPLAN (#3)
+# 🧪 [TESTE] Validação do rules.toml e Locales do GOSPLAN (#10)
 # ==============================================================================
 set -euo pipefail
 
@@ -24,37 +24,64 @@ check() {
 }
 
 echo "================================================================="
-echo "🧪 [TESTE] Auditoria de Regras Estratégicas GOSPLAN (#3)"
+echo "🧪 [TESTE] Auditoria de Regras Estratégicas GOSPLAN (#10)"
 echo "================================================================="
 
 check "1. Verificando existência de rules.toml" test -f "$RULES_TOML"
 check "2. Verificando existência de locales/pt-br.toml" test -f "$LOC_FILE"
 
-check "3. Verificando prefixo estrito GOSPLAN-001 a 999 e escopos válidos" python3 -c '
+check "3. Verificando as 11 regras estratégicas canônicas (GOSPLAN-001 a 011)" python3 -c '
 import re
 import tomllib
 
 with open("'$RULES_TOML'", "rb") as f:
     rules = tomllib.load(f).get("rules", {})
 
-assert len(rules) >= 4, f"Contagem insuficiente de regras: {len(rules)}"
-for r_id, r_data in rules.items():
-    assert re.match(r"^GOSPLAN-\d{3}$", r_id), f"ID inválido: {r_id}"
+expected_rules = {
+    "GOSPLAN-001": "TICKET-REQUIRED-BEFORE-ACTION",
+    "GOSPLAN-002": "DD-TDD-PHASE-DISCIPLINE",
+    "GOSPLAN-003": "PHASE-9-REPORT-MANDATORY",
+    "GOSPLAN-004": "BRANCH-DEDICATED-TICKET",
+    "GOSPLAN-005": "LIVING-DOCS-NO-EPHEMERAL-SPECS",
+    "GOSPLAN-006": "DOCS-TOPOLOGY-AND-SSOT",
+    "GOSPLAN-007": "PORTAL-SHOWCASE-MANDATORY",
+    "GOSPLAN-008": "BANNER-PRESENCE-MANDATORY",
+    "GOSPLAN-009": "CI-HERMETIC-PIPELINE",
+    "GOSPLAN-010": "I18N-DOCS-TOPOLOGY",
+    "GOSPLAN-011": "REMOTES-AND-INBOX-QUARANTINE",
+}
+
+assert len(rules) == 11, f"Contagem deve ser 11 regras estratégicas, obtido: {len(rules)}"
+for r_id, exp_name in expected_rules.items():
+    assert r_id in rules, f"Regra {r_id} ausente"
+    assert re.match(r"^GOSPLAN-\d{3}$", r_id), f"ID deve ser tridigital: {r_id}"
+    r_data = rules[r_id]
+    act_name = r_data.get("name")
+    assert act_name == exp_name, f"Nome incorreto em {r_id}: {act_name} != {exp_name}"
     scope = r_data.get("scope")
     assert scope in ["commit-msg", "project", "pre-push", "git-history"], f"Escopo inválido: {scope} em {r_id}"
+    assert "script" in r_data, f"Script ausente em {r_id}"
+    assert "gost." in r_data["script"], f"Script deve chamar gost.* em {r_id}"
 '
 
-check "4. Verificando paridade em locales/pt-br.toml" python3 -c '
+check "4. Verificando paridade em locales/pt-br.toml para 11 regras" python3 -c '
 import tomllib
 with open("'$RULES_TOML'", "rb") as f:
     canon = tomllib.load(f).get("rules", {})
 with open("'$LOC_FILE'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
 
+assert len(loc) == 11, f"Locale pt-br deve conter 11 regras, obtido: {len(loc)}"
 for r_id in canon.keys():
     assert r_id in loc, f"Regra {r_id} ausente no locale"
-assert "GOSPLAN-005" in canon, "Regra GOSPLAN-005 ausente em rules.toml"
-assert canon["GOSPLAN-005"]["scope"] == "project", "GOSPLAN-005 deve ter scope project"
+    assert "description" in loc[r_id], f"description ausente em {r_id} no locale"
+'
+
+# Mutação: regra com ID incorreto deve falhar
+check "5. [MUTAÇÃO] Testando sensibilidade a ID fora do padrão" python3 -c '
+import re
+assert not re.match(r"^GOSPLAN-\d{3}$", "GOSPLAN-01"), "Deveria falhar com 2 dígitos"
+assert not re.match(r"^GOSPLAN-\d{3}$", "GOSPLAN-003A"), "Deveria falhar com letras"
 '
 
 echo "================================================================="
