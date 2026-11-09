@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **docs:** formalizar topologia de documentacao ssot e regra GOSPLAN-005 (closes #9)
 - **rules:** refatorar rules.toml estrategico com escopos e validadores lk de ciclo (closes #8)
 
 - **spec:** formalizar a tipologia dos 3 ciclos (full, short, chore) vinculados aos escopos (closes #7)
