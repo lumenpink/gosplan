@@ -89,3 +89,23 @@ return true
 '''
 [rules.GOSPLAN-004.messages]
 ERR_EPHEMERAL_SPECS_FORBIDDEN = "Living docs hygiene violation: found {count} ephemeral spec files in docs/specs/. Specs must be kept in permanent docs/ or ticket comments."
+
+[rules.GOSPLAN-005]
+name = "DOCS-TOPOLOGY-AND-SSOT"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-005"
+description = "Documentation topology and SSOT hygiene: documentation must reside in docs/user/ or docs/dev/, and site/ must not contain duplicate content files"
+script = '''
+if gost.is_dir("site") then
+    local site_files = gost.list_files("site") or {}
+    for _, file in ipairs(site_files) do
+        if file:match("%.md$") and not file:match("SPEC%.md$") then
+            return false, "ERR_SITE_MD_DUPLICATION", { file = file }
+        end
+    end
+end
+return true
+'''
+[rules.GOSPLAN-005.messages]
+ERR_SITE_MD_DUPLICATION = "SSOT violation: markdown file '{file}' found directly in site/. Documentation content must reside strictly in docs/ or root SPEC.md."

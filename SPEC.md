@@ -98,3 +98,18 @@ Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas
    - O cliente de consumo DEVE adotar deserialização estrita com *fail-fast* (ex.: `#[serde(deny_unknown_fields)]`), garantindo que campos ausentes ou corrompidos falhem ruidosamente na entrada.
 3. **Propagação Automatizada em Cascata:**
    - O gestor de CD e orquestração contínua (Kombinat) DEVE incluir atualizações de `docs/openapi.yaml` a montante no ciclo de propagação automática em cascata, sincronizando `docs/external/<provedor>.yaml` nos repositórios a jusante e disparando seus testes de conformidade.
+
+---
+
+## 7. Diretriz de Documentação Canônica, SSOT e Topologia
+
+1. **Topologia Canônica em `docs/`:**
+   - **`docs/user/`:** Manuais de usuário, tutoriais práticos, guias de tarefas, FAQs e apresentações de recursos. Linguagem clara, acessível e sem jargões de implementação.
+   - **`docs/dev/`:** Decisões arquiteturais (ADRs), contratos de integração, modelos de domínio, diagramas de dados e especificações de contribuição técnica.
+   - **`SPEC.md`:** Especificação normativa viva do repositório.
+2. **Princípio da Referência Unidirecional:**
+   - Documentos técnicos (`docs/dev/` e `SPEC.md`) referenciam documentos de usuário (`docs/user/`) para contextualizar o comportamento visível sem reescrever a explicação.
+   - Documentos voltados ao usuário (`docs/user/`) nunca devem conter acoplamento ou dependência direta com detalhes internos de `docs/dev/`.
+3. **SSOT Única com Motores de SSG:**
+   - Os geradores de site (como o Tachinha) e esteiras de publicação devem consumir diretamente os arquivos Markdown em suas localizações canônicas.
+   - É estritamente proibido criar arquivos Markdown duplicados dentro do diretório do site (`site/`).

@@ -16,3 +16,7 @@ messages.ERR_PHASE9_SECTIONS_MISSING = "Corpo do commit da Fase 9 sem seções o
 [rules.GOSPLAN-004]
 description = "Higiene de documentação viva: é vedada a existência de arquivos incrementais efêmeros em docs/specs/"
 messages.ERR_EPHEMERAL_SPECS_FORBIDDEN = "Violação de documentação viva: encontrados {count} arquivos de especificação em docs/specs/. Specs devem residir em docs/ permanente ou nos comentários dos tickets."
+
+[rules.GOSPLAN-005]
+description = "Topologia canônica de documentação e higiene de SSOT: documentação reside em docs/user/ ou docs/dev/, e site/ não deve duplicar arquivos de conteúdo"
+messages.ERR_SITE_MD_DUPLICATION = "Violação de SSOT: arquivo markdown '{file}' encontrado diretamente em site/. Conteúdos de documentação devem residir estritamente em docs/ ou SPEC.md raiz."
