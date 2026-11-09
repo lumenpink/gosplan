@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **rules:** universalizar cabeçalhos de laudo da fase 9 para inglês (closes #11)
 - **rules:** sanear catálogo estratégico com as 11 diretrizes canônicas (closes #10)
 - **docs:** formalizar topologia de documentacao ssot e regra GOSPLAN-005 (closes #9)
 - **rules:** refatorar rules.toml estrategico com escopos e validadores lk de ciclo (closes #8)
