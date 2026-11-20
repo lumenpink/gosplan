@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "gosplan",
+  "title": "GOSPLAN",
+  "site_type": "doc",
+  "tagline": "Norma Estratégica Plurianual e Metodologia de Desenvolvimento",
+  "summary": "Diretrizes estratégicas plurianuais de desenvolvimento de software, metodologia DD-TDD e protocolos canônicos de ciclo de vida.",
+  "abstract": "O GOSPLAN define a metodologia orientada a testes e documentação e os protocolos canônicos de ciclo de vida para todo o ecossistema, subordinando-se à Metanorma Fundamental GOST v3.0.0.",
+  "tags": [
+    "gosplan",
+    "gost",
+    "strategic",
+    "methodology",
+    "tdd",
+    "specification"
+  ],
+  "icon": "📐",
+  "theme": {
+    "bg_color": "#181825",
+    "accent_color": "#f38ba8"
+  }
+}
