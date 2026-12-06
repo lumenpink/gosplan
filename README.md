@@ -2,10 +2,10 @@
 
 Norma Estratégica Plurianual e Metodologia de Desenvolvimento do Ecossistema.
 
-- **Standard:** GOSPLAN
+- **Standard:** GOSPLAN `1.1.0`
 - **Tier:** Strategic
-- **Governança:** [GOST v3.0.0](.gost/GOST.md)
-- **Documentação:** [SPEC.md](SPEC.md)
+- **Norma Superior:** [GOST 3.1.0](https://gost.2lp.in/3.1.0/RULES.md)
+- **Especificação Versionada:** [1.1.0/RULES.md](https://gosplan.2lp.in/1.1.0/RULES.md) · [`SPEC.md`](SPEC.md)
 
 ---
 

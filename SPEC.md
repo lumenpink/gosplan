@@ -1,22 +1,22 @@
 ---
 standard: "gosplan"
 tier: "strategic"
-version: "1.0.0"
+version: "1.1.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-11-08"
+published_at: "2026-12-06"
 inherits_from:
   standard: "gost"
   tier: "fundamental"
-  version: "3.0.0"
-  base_url: "https://gost.2lp.in/3.0.0/"
+  version: "3.1.0"
+  base_url: "https://gost.2lp.in/3.1.0/"
 ---
 
 # GOSPLAN — Norma Estratégica Plurianual
 
 ## 1. Escopo e Propósito
 O **GOSPLAN** define as diretrizes estratégicas plurianuais de desenvolvimento de software, a filosofia metodológica orientada a testes e documentação e os protocolos canônicos de ciclo de vida para todo o ecossistema.
-Subordina-se estritamente à Metanorma Fundamental GOST v3.0.0.
+Subordina-se estritamente à Metanorma Fundamental GOST v3.1.0.
 
 ---
 
@@ -72,7 +72,7 @@ A gênese de qualquer novo projeto no ecossistema obedece ao seguinte rito canô
 1. **Passo 1:** Criação do repositório remoto vazio na forja.
 2. **Passo 2:** Abertura imediata do Ticket #1 (`chore(init): constituir anatomia inicial e genesis do repositorio`).
 3. **Passo 3:** Clone local e checkout da branch `chore/1-...`.
-4. **Passo 4:** Criação da anatomia essencial (`README.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/config`).
+4. **Passo 4:** Criação da anatomia essencial (`README.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`).
 5. **Passo 5:** Fechamento via Fase 9 com Laudo Textual e merge na branch principal (`main`).
 
 ---
