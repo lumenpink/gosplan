@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Chore
+- **ci:** publicar site gosplan.2lp.in via Generic Packages e Kombinat (closes #14)
+
 ### Features
 - **spec:** alinhar GOSPLAN `1.1.0` à GOST `3.1.0`, atualizar `GOSPLAN-006`/`010` e publicar `site/1.1.0/` (closes #13)
 - **rules:** universalizar cabeçalhos de laudo da fase 9 para inglês (closes #11)

@@ -27,3 +27,18 @@ jobs:
             cccp check --strict
           fi
           echo "All normative technical specifications and tests passed."
+
+  deploy-site:
+    name: "Publish Site Bundle to Generic Packages"
+    runs-on: ubuntu-latest
+    container:
+      image: gambi.2lp.in/lumen/gost-ci-shell:latest
+    needs: [test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Upload Site Bundle for Kombinat"
+        env:
+          GAMBI_2LP_IN_TOKEN: ${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.FORGEJO_TOKEN || secrets.GIT_2LP_TOKEN }}
+        run: |
+          cccp package upload site
