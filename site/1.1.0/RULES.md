@@ -1,0 +1,147 @@
+---
+standard: "gosplan"
+tier: "strategic"
+version: "1.1.0"
+locale: "pt-br"
+authority: "Standards Committee"
+published_at: "2026-12-06"
+inherits_from:
+  standard: "gost"
+  tier: "fundamental"
+  version: "3.1.0"
+  base_url: "https://gost.2lp.in/3.1.0/"
+---
+
+# GOSPLAN — Norma Estratégica Plurianual
+
+## 1. Escopo e Propósito
+O **GOSPLAN** define as diretrizes estratégicas plurianuais de desenvolvimento de software, a filosofia metodológica orientada a testes e documentação e os protocolos canônicos de ciclo de vida para todo o ecossistema.
+Subordina-se estritamente à Metanorma Fundamental GOST v3.1.0.
+
+---
+
+## 2. A Regra de Ouro do GOSPLAN: Registro Prévio Universal de Tickets
+1. **Antecedência Obrigatória:** Toda e qualquer alteração de código ou documentação é estritamente precedida por um ticket aberto na forja canônica.
+2. **Totalidade Prévia nos Planos:** Em qualquer plano que envolva mais de uma etapa ou entrega, **o primeiro passo executório mandatório é criar e registrar na forja a totalidade dos tickets que compõem o plano completo**, antes de codificar ou alterar a primeira linha do primeiro ticket.
+3. **Proibição de Tickets Ad-hoc Tardios:** É vedado avançar planos operacionais gerando tickets "sob demanda" durante o percurso. Todos os tickets devem existir como entidades públicas rastreáveis desde o momento zero da aprovação do plano.
+
+---
+
+## 3. O Ciclo Metodológico GOST DD-TDD e a Tipologia dos Três Ciclos
+
+O desenvolvimento de software no ecossistema diferencia o rito metodológico conforme a natureza da alteração, assegurando o máximo rigor de testes onde há lógica e agilidade onde há documentação ou manutenção:
+
+### 3.1 Ciclo Completo (*Full*): `feat`, `fix`, `perf`, `refactor`
+Aplica-se a qualquer alteração de código de produção, novas capacidades funcionais ou correções de bugs, exigindo o percurso estrito das 9 fases ordinais:
+1. **Fase 1 (Ticket):** Abertura prévia do ticket na forja documentando contexto e requisitos.
+2. **Fase 2 (Branch):** Criação de branch dedicada isolada vinculada ao ID do ticket (`<tipo>/<id>-<descricao>`).
+3. **Fase 3 (Doc/Spec):** Atualização da documentação viva e permanente do repositório (`docs/` e `README.md`) refletindo o novo estado ou capacidade pretendida, antes de qualquer código de produção. É estritamente vedada a criação de arquivos incrementais efêmeros de especificação por ticket no sistema de arquivos do repositório (ex.: `docs/specs/<id>-...md`). A especificação técnica contextual do ticket é registrada no corpo do commit da Fase 3 (`ref #<id> - ph3`) e como comentário oficial no ticket na forja.
+4. **Fase 4 (Red Test):** Criação de teste automatizado comprovadamente falho que ateste a ausência da funcionalidade.
+5. **Fase 5 (Green Implement):** Implementação do código estritamente necessário para fazer os testes passarem.
+6. **Fase 6 (Refactor):** Melhoria da legibilidade, performance e desacoplamento com testes 100% verdes.
+7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida.
+8. **Fase 8 (Fast Local Hygiene):** Execução de formatadores determinísticos (`fmt --check`) e linters estáticos (`-D warnings`).
+9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório estruturado (`[Summary]:` [ou `[Resumo]:`], `[Solution]:` [ou `[Solução]:`], `[Rejected Decisions]:` [ou `[Decisões Recusadas]:`] detalhando trade-offs e alternativas descartadas, `[Validation]:` [ou `[Validação]:`]) com teto de $\ge 15$ linhas e tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue na forja com a postagem integral do Laudo.
+
+### 3.2 Ciclo Curto (*Short*): `docs`, `style`
+Aplica-se exclusivamente a alterações documentais, traduções, ajustes tipográficos e padronização visual de código. Por não envolver lógica de negócio, é isento de testes Red/Green e de mutação:
+1. **Fase 1 (Ticket):** Abertura prévia do ticket na forja.
+2. **Fase 2 (Branch):** Criação de branch dedicada (`docs/<id>-...` ou `style/<id>-...`).
+3. **Fase 3 (Doc/Style):** Alteração direta dos arquivos de documentação ou formatação visual.
+4. **Fase 8 (Fast Local Hygiene):** Validação de links, formatação determinística e conformidade documental.
+5. **Fase 9 (Finish & Close):** Commit de encerramento com Laudo Textual sucinto (`closes #<id> - ph9`) e merge.
+
+### 3.3 Ciclo Administrativo / Manutenção (*Chore*): `chore`, `ci`, `build`
+Aplica-se a tarefas de manutenção de repositório, bumps de dependências, atualização de pipelines de CI/CD, configurações de build ou setup inicial de projetos:
+1. **Fase de Abertura:** Abertura do ticket na forja e checkout da branch vinculada (`chore/<id>-...`, `ci/<id>-...`, `build/<id>-...`).
+2. **Fase de Execução:** Alteração dos manifestos, dependências ou scripts (commits com convenção padrão `chore: ... (ref #<id>)` sem obrigatoriedade de numeração de fases intermediárias `ph3..ph7`).
+3. **Fase de Conclusão:** Encerramento direto via `(closes #<id>)` ou `(closes #<id> - chore)` com Laudo de Encerramento objetivo e merge na branch canônica.
+
+### 3.4 Vinculação aos Escopos de Regras
+Os portões de qualidade das regras da governança interceptam os ciclos conforme seu escopo canônico:
+- **`commit-msg`:** Intercepta cada commit em edição, validando a sintaxe, a referência obrigatória ao ticket ativo e as regras específicas do ciclo selecionado (`full`, `short` ou `chore`).
+- **`project`:** Audita o sistema de arquivos e integridade permanente da árvore de trabalho (higiene de living docs, contêineres, manifestos e metadados).
+- **`pre-push`:** Intercepta a operação de push, garantindo a integridade dos tickets e branches antes da publicação remota.
+- **`git-history`:** Audita a conformidade do histórico git, integridade de branches e ausência de commits anômalos.
+
+---
+
+## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
+
+A gênese de qualquer novo projeto no ecossistema obedece ao seguinte rito canônico:
+1. **Passo 1:** Criação do repositório remoto vazio na forja.
+2. **Passo 2:** Abertura imediata do Ticket #1 (`chore(init): constituir anatomia inicial e genesis do repositorio`).
+3. **Passo 3:** Clone local e checkout da branch `chore/1-...`.
+4. **Passo 4:** Criação da anatomia essencial (`README.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`).
+5. **Passo 5:** Fechamento via Fase 9 com Laudo Textual e merge na branch principal (`main`).
+
+---
+
+## 5. Diretriz Estratégica de Conteinerização Universal de Serviços
+
+1. **Obrigatoriedade Universal de Containers:** Todo e qualquer serviço, microsserviço, daemon, API ou backend do ecossistema DEVE ser executado e distribuído em containers compatíveis com OCI (Open Container Initiative), garantindo portabilidade hermética e independência absoluta do sistema operacional hospedeiro.
+2. **Proibição de Daemons Nativos no Host:** É expressamente proibida a execução ou instalação de serviços de backend diretamente no sistema operacional do host (bare-metal/systemd nativo sem isolamento).
+3. **Segregação de Exposição de Rede:** Apenas o serviço que atua como ponto único de contato externo (Gossnab) deve possuir porta de ingresso exposta publicamente. Serviços de orquestração interna e entrega contínua (Kombinat) devem operar estritamente confinados na rede privada interna, com comunicação estritamente unidirecional para a infraestrutura de distribuição.
+
+---
+
+## 6. Governança Estratégica de Contratos de API (OpenAPI 3.1 Type-First)
+
+Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas distribuídos:
+1. **Padrão Provedor (`docs/openapi.yaml`):**
+   - Todo serviço que proveja endpoints HTTP (APIs públicas ou privadas) DEVE formalizar seu contrato sob a especificação **OpenAPI 3.1**.
+   - O schema DEVE ser derivado deterministicamente a partir da tipagem de código (*Type-First*, como `utoipa` no ecossistema Rust), mantendo documentação rica em linguagem natural nos campos `description` e `summary`.
+   - O arquivo `docs/openapi.yaml` DEVE ser gerado ou validado como invariante obrigatória nas suítes de testes de integração.
+2. **Padrão Consumidor (`docs/external/<provedor>.yaml`):**
+   - Todo serviço ou ferramenta consumidora de APIs (internas ou forjas de terceiros como Forgejo, GitHub, SourceHut) DEVE versionar o snapshot contratual esperado em `docs/external/<provedor>.yaml`.
+   - O cliente de consumo DEVE adotar deserialização estrita com *fail-fast* (ex.: `#[serde(deny_unknown_fields)]`), garantindo que campos ausentes ou corrompidos falhem ruidosamente na entrada.
+3. **Propagação Automatizada em Cascata:**
+   - O gestor de CD e orquestração contínua (Kombinat) DEVE incluir atualizações de `docs/openapi.yaml` a montante no ciclo de propagação automática em cascata, sincronizando `docs/external/<provedor>.yaml` nos repositórios a jusante e disparando seus testes de conformidade.
+
+---
+
+## 7. Diretriz de Documentação Canônica, SSOT e Topologia
+
+1. **Topologia Canônica em `docs/`:**
+   - **`docs/user/`:** Manuais de usuário, tutoriais práticos, guias de tarefas, FAQs e apresentações de recursos. Linguagem clara, acessível e sem jargões de implementação.
+   - **`docs/dev/`:** Decisões arquiteturais (ADRs), contratos de integração, modelos de domínio, diagramas de dados e especificações de contribuição técnica.
+   - **`SPEC.md`:** Especificação normativa viva do repositório.
+2. **Princípio da Referência Unidirecional:**
+   - Documentos técnicos (`docs/dev/` e `SPEC.md`) referenciam documentos de usuário (`docs/user/`) para contextualizar o comportamento visível sem reescrever a explicação.
+   - Documentos voltados ao usuário (`docs/user/`) nunca devem conter acoplamento ou dependência direta com detalhes internos de `docs/dev/`.
+3. **SSOT Única com Motores de SSG:**
+   - Os geradores de site (como o Tachinha) e esteiras de publicação devem consumir diretamente os arquivos Markdown em suas localizações canônicas.
+   - É estritamente proibido criar arquivos Markdown duplicados dentro do diretório do site (`site/`).
+
+---
+
+## 8. Vitrine de Produto e Banner Institucional Obrigatórios
+
+1. **Vitrine Estática Obrigatória (`site/`):** Todo projeto de produto do ecossistema DEVE gerar e manter uma vitrine pública através do diretório `site/`, contendo a documentação e identidade do software pronta para publicação estática.
+2. **Presença Obrigatória de Banner:** Todo projeto DEVE conter um banner institucional identificador (`assets/banner.png` ou `site/assets/banner.png` ou `banner.png`). A regulamentação técnica de dimensões e proporção é delegada ao perfil tático (Kollontai).
+
+---
+
+## 9. Esteira Hermética de CI e Topologia Multilíngue
+
+1. **Pipeline Único e Hermético:** Toda a esteira de validação, compilação e qualidade deve residir em um arquivo único `.forgejo/workflows/ci.yml`.
+2. **Topologia de Documentação Multilíngue:** Quando internacionalizada, a documentação e site adotam subdiretórios canônicos por idioma (`/<lang>/`), permitindo navegação limpa, seletores acessíveis e aviso amigável quando um documento específico ainda estiver em fallback.
+3. **Quarentena de Remotos e Contribuições Externas:** Forjas secundárias operam como espelhos de leitura; contribuições de branches externas ou desconhecidas são quarentenadas em `inbox/` até auditoria de conformidade.
+
+---
+
+## 10. Catálogo Canônico de Diretrizes Estratégicas (GOSPLAN-001 a GOSPLAN-011)
+
+| ID | Nome Canônico | Escopo | Descrição Sumária |
+| :--- | :--- | :--- | :--- |
+| **GOSPLAN-001** | `TICKET-REQUIRED-BEFORE-ACTION` | `commit-msg` | Referência obrigatória a ticket ativo (`ref #` ou `closes #`). |
+| **GOSPLAN-002** | `DD-TDD-PHASE-DISCIPLINE` | `commit-msg` | Tag explícita de fase do ciclo DD-TDD (`- ph<n>`). |
+| **GOSPLAN-003** | `PHASE-9-REPORT-MANDATORY` | `commit-msg` | Laudo com seções universais Summary, Solution, Rejected Decisions e Validation ($\ge 15$ linhas). |
+| **GOSPLAN-004** | `BRANCH-DEDICATED-TICKET` | `git-history` | Branch dedicada vinculada ao ticket (`type/<id>-description`). |
+| **GOSPLAN-005** | `LIVING-DOCS-NO-EPHEMERAL-SPECS` | `project` | Proibição de arquivos incrementais efêmeros de especificação em `docs/specs/`. |
+| **GOSPLAN-006** | `DOCS-TOPOLOGY-AND-SSOT` | `project` | Topologia `docs/user/` e `docs/dev/`, referência unidirecional e zero duplicação em `site/`. |
+| **GOSPLAN-007** | `PORTAL-SHOWCASE-MANDATORY` | `project` | Presença de vitrine estática no diretório `site/`. |
+| **GOSPLAN-008** | `BANNER-PRESENCE-MANDATORY` | `project` | Presença de banner institucional (`assets/banner.png` ou `site/assets/banner.png`). |
+| **GOSPLAN-009** | `CI-HERMETIC-PIPELINE` | `project` | Esteira de CI unificada e hermética em `.forgejo/workflows/ci.yml`. |
+| **GOSPLAN-010** | `I18N-DOCS-TOPOLOGY` | `project` | Topologia multilíngue em subdiretórios `/<lang>/` para documentação internacionalizada. |
+| **GOSPLAN-011** | `REMOTES-AND-INBOX-QUARANTINE` | `project` | Forja canônica única, push desativado em mirrors e quarentena de branches em `inbox/`. |
