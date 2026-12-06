@@ -10,6 +10,7 @@
 # Compiled GOST cache
 .gost/*
 !.gost/metadata.json
+!.gost/delivery.toml
 
 # Cloudflare Wrangler
 .wrangler/

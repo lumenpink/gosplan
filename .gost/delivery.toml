@@ -1,0 +1,7 @@
+# Manifesto Declarativo de Continuous Deployment (CD) — Gosplan
+# Conforme convenções de presença ativa da Metanorma GOST v3.0
+
+[sites]
+target = "cloudflare-pages"
+domain = "gosplan.2lp.in"
+dir = "site"
