@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **spec:** alinhar GOSPLAN `1.1.0` à GOST `3.1.0`, atualizar `GOSPLAN-006`/`010` e publicar `site/1.1.0/` (closes #13)
 - **rules:** universalizar cabeçalhos de laudo da fase 9 para inglês (closes #11)
 - **rules:** sanear catálogo estratégico com as 11 diretrizes canônicas (closes #10)
 - **docs:** formalizar topologia de documentacao ssot e regra GOSPLAN-005 (closes #9)
