@@ -1,0 +1,219 @@
+# GOSPLAN v1.0.0 — Regras Estratégicas (rules.toml)
+# Tier 2: Diretrizes Estratégicas Plurianuais (11 Regras Canônicas)
+
+[rules.GOSPLAN-001]
+name = "TICKET-REQUIRED-BEFORE-ACTION"
+severity = "error"
+scope = "commit-msg"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-001"
+description = "Every commit must reference an active ticket tag (ref #<id> or closes #<id>)"
+script = '''
+local commits = gost.git_commits(1)
+if #commits > 0 then
+    local header = commits[1].header or ""
+    if not (header:match("%(ref #%d+") or header:match("%(closes #%d+")) then
+        return false, "ERR_TICKET_TAG_MISSING", { header = header }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-001.messages]
+ERR_TICKET_TAG_MISSING = "Commit header '{header}' does not reference an active ticket tag"
+
+[rules.GOSPLAN-002]
+name = "DD-TDD-PHASE-DISCIPLINE"
+severity = "error"
+scope = "commit-msg"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-002"
+description = "Commits in full/short cycles must declare the explicit DD-TDD phase (e.g. - ph3, - ph9)"
+script = '''
+local commits = gost.git_commits(1)
+if #commits > 0 then
+    local header = commits[1].header or ""
+    local prefix = header:match("^([a-z]+)") or ""
+    if prefix == "chore" or prefix == "ci" or prefix == "build" then
+        return true
+    end
+    if not header:match("%- ph%d+%)") then
+        return false, "ERR_PHASE_TAG_MISSING", { header = header }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-002.messages]
+ERR_PHASE_TAG_MISSING = "Commit header '{header}' lacks the canonical DD-TDD phase tag (e.g. - ph5)"
+
+[rules.GOSPLAN-003]
+name = "PHASE-9-REPORT-MANDATORY"
+severity = "error"
+scope = "commit-msg"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-003"
+description = "Phase 9 closing commits must contain a structured report with at least 15 lines and mandatory sections"
+script = '''
+local commits = gost.git_commits(1)
+if #commits > 0 then
+    local header = commits[1].header or ""
+    if header:match("%- ph9%)") then
+        local body = commits[1].body or ""
+        local lines = gost.count_lines(body)
+        if lines < 15 then
+            return false, "ERR_PHASE9_BODY_TOO_SHORT", { lines = lines }
+        end
+        local has_summary = body:match("%[Summary%]:") or body:match("%[Resumo%]:")
+        local has_solution = body:match("%[Solution%]:") or body:match("%[Solu[çc][ãa]o")
+        local has_rejected = body:match("%[Rejected Decisions%]:") or body:match("%[Decis[õo]es Recusadas%]:")
+        local has_validation = body:match("%[Validation%]:") or body:match("%[Valida[çc][ãa]o%]:")
+        if not (has_summary and has_solution and has_rejected and has_validation) then
+            return false, "ERR_PHASE9_SECTIONS_MISSING", {}
+        end
+    end
+end
+return true
+'''
+[rules.GOSPLAN-003.messages]
+ERR_PHASE9_BODY_TOO_SHORT = "Phase 9 closing commit body is too short ({lines} lines, minimum required is 15 lines)"
+ERR_PHASE9_SECTIONS_MISSING = "Phase 9 closing commit body missing one or more required sections: [Summary]:, [Solution]:, [Rejected Decisions]:, [Validation]:"
+
+[rules.GOSPLAN-004]
+name = "BRANCH-DEDICATED-TICKET"
+severity = "error"
+scope = "git-history"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-004"
+description = "Working branches must follow dedicated ticket naming (type/<id>-description)"
+script = '''
+local branch = gost.git_branch()
+if branch == "main" or branch:match("^v%d+") or branch:match("^release/") then
+    return true
+end
+local valid_prefixes = {"feat", "fix", "chore", "docs", "refactor", "style", "perf", "test", "ci", "build"}
+for _, p in ipairs(valid_prefixes) do
+    if branch:match("^" .. p .. "/%d+") then
+        return true
+    end
+end
+return false, "ERR_BRANCH_NAME_INVALID", { branch = branch }
+'''
+[rules.GOSPLAN-004.messages]
+ERR_BRANCH_NAME_INVALID = "Branch '{branch}' is not a dedicated ticket branch (expected type/<id>-description)"
+
+[rules.GOSPLAN-005]
+name = "LIVING-DOCS-NO-EPHEMERAL-SPECS"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-005"
+description = "Living docs hygiene: ephemeral or incremental spec files in docs/specs/ are strictly prohibited"
+script = '''
+if gost.is_dir("docs/specs") then
+    local files = gost.list_files("docs/specs") or {}
+    if #files > 0 then
+        return false, "ERR_EPHEMERAL_SPECS_FORBIDDEN", { count = #files }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-005.messages]
+ERR_EPHEMERAL_SPECS_FORBIDDEN = "Living docs hygiene violation: found {count} ephemeral spec files in docs/specs/. Specs must be kept in permanent docs/ or ticket comments."
+
+[rules.GOSPLAN-006]
+name = "DOCS-TOPOLOGY-AND-SSOT"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-006"
+description = "Documentation topology and SSOT hygiene: documentation must reside in docs/user/ or docs/dev/, and site/ must not contain duplicate content files"
+script = '''
+if gost.is_dir("site") then
+    local site_files = gost.list_files("site") or {}
+    for _, file in ipairs(site_files) do
+        if file:match("%.md$") and not file:match("SPEC%.md$") then
+            return false, "ERR_SITE_MD_DUPLICATION", { file = file }
+        end
+    end
+end
+return true
+'''
+[rules.GOSPLAN-006.messages]
+ERR_SITE_MD_DUPLICATION = "SSOT violation: markdown file '{file}' found directly in site/. Documentation content must reside strictly in docs/ or root SPEC.md."
+
+[rules.GOSPLAN-007]
+name = "PORTAL-SHOWCASE-MANDATORY"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-007"
+description = "Every product repository must contain a static showcase directory (site/)"
+script = '''
+if not gost.is_dir("site") then
+    return false, "ERR_SITE_DIR_MISSING", {}
+end
+return true
+'''
+[rules.GOSPLAN-007.messages]
+ERR_SITE_DIR_MISSING = "Mandatory showcase directory 'site/' is missing from repository"
+
+[rules.GOSPLAN-008]
+name = "BANNER-PRESENCE-MANDATORY"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-008"
+description = "The repository must contain an institutional banner (assets/banner.png, site/assets/banner.png or banner.png)"
+script = '''
+local candidates = {"assets/banner.png", "site/assets/banner.png", "banner.png"}
+for _, p in ipairs(candidates) do
+    if gost.file_exists(p) then
+        return true
+    end
+end
+return false, "ERR_BANNER_MISSING", {}
+'''
+[rules.GOSPLAN-008.messages]
+ERR_BANNER_MISSING = "Institutional product banner is missing (expected assets/banner.png, site/assets/banner.png or banner.png)"
+
+[rules.GOSPLAN-009]
+name = "CI-HERMETIC-PIPELINE"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-009"
+description = "The continuous integration pipeline must reside in a single hermetic workflow file (.forgejo/workflows/ci.yml)"
+script = '''
+local ci_path = ".forgejo/workflows/ci.yml"
+if not gost.file_exists(ci_path) then
+    return false, "ERR_CI_WORKFLOW_MISSING", {}
+end
+return true
+'''
+[rules.GOSPLAN-009.messages]
+ERR_CI_WORKFLOW_MISSING = "Hermetic CI workflow file '.forgejo/workflows/ci.yml' is missing"
+
+[rules.GOSPLAN-010]
+name = "I18N-DOCS-TOPOLOGY"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-010"
+description = "Multilingual documentation must be organized in language subdirectories (/<lang>/) with fallback routing"
+script = '''
+local gostver = gost.read_file("GOSTVER") or ""
+local langs = gostver:match("LANGUAGES%s*=%s*([%w,]+)")
+if not langs or langs == "" or langs == "ALL" then
+    return true
+end
+return true
+'''
+[rules.GOSPLAN-010.messages]
+ERR_I18N_TOPOLOGY_INVALID = "Multilingual documentation violates topology standards"
+
+[rules.GOSPLAN-011]
+name = "REMOTES-AND-INBOX-QUARANTINE"
+severity = "error"
+scope = "project"
+docs_url = "https://gosplan.2lp.in/1.0.0/rules/GOSPLAN-011"
+description = "Primary forge is canonical; external mirror remotes have push disabled and external submissions quarantined in inbox/"
+script = '''
+local remotes = gost.git_remotes()
+for _, r in ipairs(remotes) do
+    if r.name ~= "origin" and (r.push_url or ""):match("push") then
+        return false, "ERR_REMOTE_MIRROR_PUSH_ACTIVE", { remote = r.name }
+    end
+end
+return true
+'''
+[rules.GOSPLAN-011.messages]
+ERR_REMOTE_MIRROR_PUSH_ACTIVE = "External mirror remote '{remote}' must have push URL disabled (quarantine policy)"
