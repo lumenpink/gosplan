@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+- **spec:** rito estratégico dos tipos de ticket — atômico, agregador, secundário, épico e branch permanente (nova §3.5) (closes #19)
+
 ## [0.1.0] - 2026-12-15
 
 ### Features

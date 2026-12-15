@@ -64,6 +64,24 @@ Os portões de qualidade das regras da governança interceptam os ciclos conform
 - **`pre-push`:** Intercepta a operação de push, garantindo a integridade dos tickets e branches antes da publicação remota.
 - **`git-history`:** Audita a conformidade do histórico git, integridade de branches e ausência de commits anômalos.
 
+### 3.5 Rito Estratégico dos Tipos de Ticket
+
+As definições formais dos tipos de ticket são canônicas na Metanorma GOST (§5.4 da GOST) e **não se duplicam** nesta camada. O que o GOSPLAN registra é o **rito estratégico** correspondente: como o planejamento usa cada tipo, quando cada um nasce e como se ligam uns aos outros.
+
+| Tipo | Papel no planejamento estratégico |
+| :--- | :--- |
+| **Ticket Atômico** | A unidade normal de planejamento e de entrega: um requisito indivisível, um único ciclo DD-TDD. É o único tipo que recebe branches de trabalho e commits de fase. |
+| **Ticket Agregador** | O agrupamento obrigatório de tickets dependentes entre si. Nome formal do "ticketzão" — o apelido vive só no uso comum e **não** consta da norma. Mantém **lista viva** de membros com o estado de cada um e fecha exclusivamente via tracker, após a conclusão de todos os membros. |
+| **Ticket Secundário (Subticket)** | A fração delimitada de um agregador ou de um épico. Não existe solto: nasce com referência explícita ao pai e, como entrega, é ele próprio atômico e percorre o ciclo completo. |
+| **Épico** | O empreendimento de grande porte: além de agrupar tickets, possui **esteira de CI própria** e **estratégia de deploy própria** (canal alpha, cf. §3.7 e Cláusula 9 do §5.1 da GOST). Não é um agregador maior — o que o distingue é a infraestrutura de entrega independente. |
+| **Branch Permanente** | A forma de governança da versão viva: uma versão maior segue em desenvolvimento ativo e separado (ex.: a v1 em branch permanente enquanto a `main` avança na v2), e os tickets de manutenção dessa versão referenciam a branch permanente e integram somente nela. |
+
+**Rito de abertura (gatilho mecânico):**
+1. Ao planejar qualquer entrega, o primeiro ato é **identificar as dependências** entre os tickets do plano.
+2. Constatados **3 (três) ou mais tickets dependentes** entre si, a abertura do **ticket agregador é obrigatória e anterior** a qualquer trabalho nos membros — não é recomendação nem iniciativa facultativa de quem executa.
+3. Pela Regra de Ouro (§2), a **totalidade dos tickets do plano** — agregador e membros — nasce na forja antes da primeira linha de código ou de documentação do primeiro ticket.
+4. Necessidade descoberta no meio do caminho **não entra ad-hoc**: volta à decomposição, nasce como ticket secundário do agregador ou épico correspondente, entra na lista viva e só então é trabalhada, no seu próprio ciclo.
+
 ---
 
 ## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
