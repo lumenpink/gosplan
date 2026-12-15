@@ -100,6 +100,16 @@ Todo projeto do ecossistema enquadra-se num arquétipo de **porte** — **Yoju**
 
 **Declaração e promoção de porte:** o porte é declarado na inauguração do repositório (rito do Dia Zero, §4) e não muda por inércia. Quando um projeto passa a atender a um gatilho de porte maior, a **promoção é formalizada em ticket próprio de reenquadramento**, executado como `chore` em fast-track **com ticket** (fases 1, 2, 3, 5, 8 e 9), registrando o novo porte, os gatilhos que o impõem e as exigências que passam a valer.
 
+### 3.7 Rito de Épicos e Subtickets
+
+Os tipos envolvidos — épico, ticket agregador e ticket secundário — estão definidos formalmente na GOST (§5.4) e têm o seu rito de abertura registrado no §3.5 desta norma. Esta seção detalha o **rito metodológico de execução** de um plano grande, do nascimento à consolidação. Nenhuma definição nova nasce aqui: onde o texto emprega os tipos, valem as definições e o regime da GOST (Cláusula 9 do §5.1).
+
+1. **Nascimento como épico:** Plano de coisa grande — que exige **esteira de CI própria** e **estratégia de deploy própria** — nasce como **épico**. O corpo do épico traz, desde a abertura: objetivo, fronteiras (o que ele explicitamente não é e não cobre), lista viva de subtickets e critério de pronto. A branch de integração `epic/<slug>`, quando existir, publica exclusivamente no **canal alpha** e nunca promove artefato ao canal estável.
+2. **Decomposição total antes do código:** Pela Regra de Ouro (§2), o plano é decomposto **por inteiro** em subtickets na forja antes da primeira linha de código ou de documentação. Dentro do épico, constatados **3 ou mais tickets dependentes** entre si, o agrupamento deles em **ticket agregador é obrigatório** (gatilho mecânico do §3.5) — alteração grande se planeja como agregador mais seus membros, nunca como lista solta de tickets dependentes.
+3. **Ligação dos subtickets:** Cada subticket declara o pai no corpo, na forma `Pai: #<id>`, e consta da **lista viva** do épico (ou do agregador que o reúne), com o estado atualizado a cada abertura ou fechamento de membro. Necessidade descoberta durante a execução volta à decomposição: nasce como subticket novo, entra na lista viva e só então é trabalhada.
+4. **Execução subticket a subticket:** Cada subticket é uma entrega atômica com ciclo DD-TDD completo e laudo próprio de Fase 9. É proibido comitar fases referenciando o épico ou o agregador: o histórico git permanece 100% atômico, vinculado exclusivamente aos subtickets de entrega.
+5. **Fechamento consolidado:** O épico fecha **exclusivamente via tracker**, somente após a conclusão e o fechamento de todos os subtickets vinculados, com **laudo consolidado** postado no encerramento — construído a partir dos laudos de Fase 9 dos subtickets, que o consolidado referencia um a um. É no fechamento que a branch de integração se integra à `main` e o canal alpha se encerra, promovendo o resultado ao canal estável.
+
 ---
 
 ## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
