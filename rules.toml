@@ -151,7 +151,7 @@ ERR_SITE_DIR_MISSING = "Mandatory showcase directory 'site/' is missing from rep
 
 [rules.GOSPLAN-008]
 name = "BANNER-PRESENCE-MANDATORY"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://gosplan.2lp.in/1.1.0/rules/GOSPLAN-008"
 description = "The repository must contain an institutional banner (assets/banner.png, site/assets/banner.png or banner.png)"
@@ -185,7 +185,7 @@ ERR_CI_WORKFLOW_MISSING = "Hermetic CI workflow file '.forgejo/workflows/ci.yml'
 
 [rules.GOSPLAN-010]
 name = "I18N-DOCS-TOPOLOGY"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://gosplan.2lp.in/1.1.0/rules/GOSPLAN-010"
 description = "Multilingual documentation must be organized in language subdirectories (/<lang>/) with fallback routing"

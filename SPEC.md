@@ -168,17 +168,36 @@ Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas
 
 ## 10. Catálogo Canônico de Diretrizes Estratégicas (GOSPLAN-001 a GOSPLAN-012)
 
-| ID | Nome Canônico | Escopo | Descrição Sumária |
+| ID | Nome Canônico | Escopo | Severidade | Descrição Sumária |
+| :--- | :--- | :--- | :--- | :--- |
+| **GOSPLAN-001** | `TICKET-REQUIRED-BEFORE-ACTION` | `commit-msg` | `error` | Referência obrigatória a ticket ativo (`ref #` ou `closes #`). |
+| **GOSPLAN-002** | `DD-TDD-PHASE-DISCIPLINE` | `commit-msg` | `error` | Tag explícita de fase do ciclo DD-TDD (`- ph<n>`). |
+| **GOSPLAN-003** | `PHASE-9-REPORT-MANDATORY` | `commit-msg` | `error` | Laudo com seções universais Summary, Solution, Rejected Decisions e Validation ($\ge 15$ linhas). |
+| **GOSPLAN-004** | `BRANCH-DEDICATED-TICKET` | `git-history` | `error` | Branch dedicada vinculada ao ticket (`type/<id>-description`). |
+| **GOSPLAN-005** | `LIVING-DOCS-NO-EPHEMERAL-SPECS` | `project` | `error` | Proibição de arquivos incrementais efêmeros de especificação em `docs/specs/`. |
+| **GOSPLAN-006** | `DOCS-TOPOLOGY-AND-SSOT` | `project` | `error` | Topologia `docs/user/` e `docs/dev/`, referência unidirecional e zero duplicação em `site/`. |
+| **GOSPLAN-007** | `PORTAL-SHOWCASE-MANDATORY` | `project` | `error` | Presença de vitrine estática no diretório `site/`. |
+| **GOSPLAN-008** | `BANNER-PRESENCE-MANDATORY` | `project` | `warn` | Presença de banner institucional (`assets/banner.png` ou `site/assets/banner.png`). |
+| **GOSPLAN-009** | `CI-HERMETIC-PIPELINE` | `project` | `error` | Esteira de CI unificada e hermética em `.forgejo/workflows/ci.yml`. |
+| **GOSPLAN-010** | `I18N-DOCS-TOPOLOGY` | `project` | `warn` | Topologia multilíngue em subdiretórios `/<lang>/` para documentação internacionalizada. |
+| **GOSPLAN-011** | `REMOTES-AND-INBOX-QUARANTINE` | `project` | `error` | Forja canônica única, push desativado em mirrors e quarentena de branches em `inbox/`. |
+| **GOSPLAN-012** | `RED-PROOF-GATE` | `git-history` | `error` | Portão da prova de vermelho: branch de ciclo completo (`feat`, `fix`, `perf`, `refactor`) com commit de Fase 5 exige commit de Fase 4 anterior do mesmo ticket; teste sem asserção não produz vermelho válido. |
+
+### 10.1 Severidades em Camadas do Catálogo
+
+As severidades abaixo aplicam a diretriz em camadas da GOST (§17): `error` é reservado ao estrutural — (a) integridade do ciclo DD-TDD e da rastreabilidade, (b) anatomia mínima e metadados canônicos, (c) segurança, (d) contrato com outra camada ou consumidor. Não atendendo a nenhum desses critérios, a regra é `warn`, promovível a bloqueio **somente em auditoria periódica** (escopos `git-history` e `post-build`), nunca como portão de todo commit. Reclassificação registrada (antes: todas as regras constavam como `error`):
+
+| ID | Antes | Depois | Justificativa de camada |
 | :--- | :--- | :--- | :--- |
-| **GOSPLAN-001** | `TICKET-REQUIRED-BEFORE-ACTION` | `commit-msg` | Referência obrigatória a ticket ativo (`ref #` ou `closes #`). |
-| **GOSPLAN-002** | `DD-TDD-PHASE-DISCIPLINE` | `commit-msg` | Tag explícita de fase do ciclo DD-TDD (`- ph<n>`). |
-| **GOSPLAN-003** | `PHASE-9-REPORT-MANDATORY` | `commit-msg` | Laudo com seções universais Summary, Solution, Rejected Decisions e Validation ($\ge 15$ linhas). |
-| **GOSPLAN-004** | `BRANCH-DEDICATED-TICKET` | `git-history` | Branch dedicada vinculada ao ticket (`type/<id>-description`). |
-| **GOSPLAN-005** | `LIVING-DOCS-NO-EPHEMERAL-SPECS` | `project` | Proibição de arquivos incrementais efêmeros de especificação em `docs/specs/`. |
-| **GOSPLAN-006** | `DOCS-TOPOLOGY-AND-SSOT` | `project` | Topologia `docs/user/` e `docs/dev/`, referência unidirecional e zero duplicação em `site/`. |
-| **GOSPLAN-007** | `PORTAL-SHOWCASE-MANDATORY` | `project` | Presença de vitrine estática no diretório `site/`. |
-| **GOSPLAN-008** | `BANNER-PRESENCE-MANDATORY` | `project` | Presença de banner institucional (`assets/banner.png` ou `site/assets/banner.png`). |
-| **GOSPLAN-009** | `CI-HERMETIC-PIPELINE` | `project` | Esteira de CI unificada e hermética em `.forgejo/workflows/ci.yml`. |
-| **GOSPLAN-010** | `I18N-DOCS-TOPOLOGY` | `project` | Topologia multilíngue em subdiretórios `/<lang>/` para documentação internacionalizada. |
-| **GOSPLAN-011** | `REMOTES-AND-INBOX-QUARANTINE` | `project` | Forja canônica única, push desativado em mirrors e quarentena de branches em `inbox/`. |
-| **GOSPLAN-012** | `RED-PROOF-GATE` | `git-history` | Portão da prova de vermelho: branch de ciclo completo (`feat`, `fix`, `perf`, `refactor`) com commit de Fase 5 exige commit de Fase 4 anterior do mesmo ticket; teste sem asserção não produz vermelho válido. |
+| **GOSPLAN-001** | `error` | `error` | (a) Sem referência a ticket, quebra-se a rastreabilidade do ciclo. |
+| **GOSPLAN-002** | `error` | `error` | (a) A disciplina de fases é a integridade do próprio ciclo. |
+| **GOSPLAN-003** | `error` | `error` | (a) O laudo da Fase 9 é o registro de fechamento do ciclo. |
+| **GOSPLAN-004** | `error` | `error` | (a) Branch fora do padrão rompe o vínculo ticket–branch–ciclo. |
+| **GOSPLAN-005** | `error` | `error` | (a)+(d) Spec efêmera fragmenta a especificação fora dos documentos permanentes, quebrando a disciplina documental do ciclo e o contrato de fonte única com quem consome a documentação. |
+| **GOSPLAN-006** | `error` | `error` | (b)+(d) Topologia e SSOT são estrutura canônica; duplicar em `site/` rompe o contrato com o gerador e os consumidores do site. |
+| **GOSPLAN-007** | `error` | `error` | (b) A vitrine `site/` integra a anatomia mínima canônica do repositório. |
+| **GOSPLAN-008** | `error` | **`warn`** | Forma e apresentação: o banner é ativo de identidade visual; a sua ausência não quebra ciclo, anatomia, segurança nem contrato. Bloqueio só por promoção em auditoria periódica. |
+| **GOSPLAN-009** | `error` | `error` | (b)+(d) A esteira hermética em arquivo único integra a anatomia canônica e é o contrato de verificação das demais camadas. |
+| **GOSPLAN-010** | `error` | **`warn`** | Forma documental: a topologia multilíngue organiza a apresentação da documentação; divergência não quebra ciclo, anatomia mínima, segurança nem contrato. Bloqueio só por promoção em auditoria periódica. |
+| **GOSPLAN-011** | `error` | `error` | (c) Espelho com push ativo é risco de segurança e de fronteira da forja canônica. |
+| **GOSPLAN-012** | `error` | `error` | (a) Fase 5 sem prova de vermelho anterior anula o portão central do ciclo completo. |
