@@ -8,6 +8,7 @@
 - **spec:** arquétipos por porte Yoju, Honju e Daikaju registrados na estratégia (nova §3.6) (closes #16)
 - **spec:** severidades do catálogo reclassificadas pela diretriz em camadas — GOSPLAN-008 e GOSPLAN-010 para warn, demais mantidas em error (§10.1) (closes #18)
 - **spec:** rito de épicos e subtickets detalhado — nascimento, decomposição total, ligação e fechamento consolidado (nova §3.7) (closes #17)
+- **spec:** rito do Dia Zero atualizado — 3 passos (forja, ticket de inauguração, gossnab new com verificação prévia e cccp start 1 antes do primeiro arquivo) (§4) (closes #20)
 
 ## [0.1.0] - 2026-12-15
 
