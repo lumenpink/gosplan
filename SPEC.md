@@ -83,6 +83,23 @@ As definições formais dos tipos de ticket são canônicas na Metanorma GOST (�
 3. Pela Regra de Ouro (§2), a **totalidade dos tickets do plano** — agregador e membros — nasce na forja antes da primeira linha de código ou de documentação do primeiro ticket.
 4. Necessidade descoberta no meio do caminho **não entra ad-hoc**: volta à decomposição, nasce como ticket secundário do agregador ou épico correspondente, entra na lista viva e só então é trabalhada, no seu próprio ciclo.
 
+### 3.6 Arquétipos por Porte na Estratégia
+
+Todo projeto do ecossistema enquadra-se num arquétipo de **porte** — **Yoju**, **Honju** ou **Daikaju** — que calibra o peso do planejamento e das exigências ao risco real do projeto. Os critérios de enquadramento e as exigências por porte são canônicos na GOST (§2.6); esta camada registra a leitura estratégica dos arquétipos, **sem divergir de nenhum critério**.
+
+**Regra de enquadramento (idêntica à da GOST):** o porte se decide por **vida esperada e raio de dano** — nunca por tamanho de código, contagem de linhas ou esforço de implementação. O teste é mecânico e se resolve nesta ordem estrita: **primeiro Daikaju, depois Yoju; o que não se enquadrar em nenhum dos dois é Honju**.
+
+**Gatilhos Daikaju** — basta **um** sim: (1) roda como serviço contínuo (daemon, API ou processo sempre ativo); (2) trata, guarda ou processa dados de outras pessoas; (3) outro repositório ou sistema consome a sua saída via API ou contrato; (4) expõe superfície pública acessível a terceiros; (5) mantém estado compartilhado entre usuários ou processos; (6) custodia segredos de terceiros.
+
+**Condições Yoju** — exigem-se **todas**: (1) propósito único e delimitado; (2) execução sob demanda ou em lote curto (não é serviço contínuo); (3) dados apenas da própria autora ou públicos não pessoais; (4) nenhum consumidor externo da saída; (5) nenhuma superfície pública; (6) uma falha não produz efeito algum sobre terceiros.
+
+**Leitura estratégica de cada porte:**
+- **Yoju (pequeno):** anatomia reduzida ao mínimo aplicável e cobertura com piso declarado no perfil — mas o **ciclo DD-TDD é integral e não relaxa**: ticket, branch, fases e laudo valem como em qualquer porte. Porte pequeno não é atalho de processo.
+- **Honju (médio):** o porte padrão e o planejamento de referência — o texto integral da norma, sem reduções nem acréscimos.
+- **Daikaju (grande):** sobre o Honju, o planejamento DEVE prever desde o início: contrato formal de API (OpenAPI 3.1 *type-first*) quando houver API, suíte de contrato de adaptadores, backup com restauração ensaiada, observabilidade (logs e métricas estruturados), migração de dados declarada, deploy com *rollback* e retenção formal de dados.
+
+**Declaração e promoção de porte:** o porte é declarado na inauguração do repositório (rito do Dia Zero, §4) e não muda por inércia. Quando um projeto passa a atender a um gatilho de porte maior, a **promoção é formalizada em ticket próprio de reenquadramento**, executado como `chore` em fast-track **com ticket** (fases 1, 2, 3, 5, 8 e 9), registrando o novo porte, os gatilhos que o impõem e as exigências que passam a valer.
+
 ---
 
 ## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
