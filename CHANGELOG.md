@@ -6,6 +6,7 @@
 - **spec:** rito estratégico dos tipos de ticket — atômico, agregador, secundário, épico e branch permanente (nova §3.5) (closes #19)
 - **spec:** tipologia de ciclos atualizada — exceção chore/ci/build sem ticket (§3.3), Fase 7 obrigatória para fix e domínio e prova de vermelho como portão (§3.1), nova regra GOSPLAN-012 (§10) (closes #15)
 - **spec:** arquétipos por porte Yoju, Honju e Daikaju registrados na estratégia (nova §3.6) (closes #16)
+- **spec:** severidades do catálogo reclassificadas pela diretriz em camadas — GOSPLAN-008 e GOSPLAN-010 para warn, demais mantidas em error (§10.1) (closes #18)
 
 ## [0.1.0] - 2026-12-15
 
