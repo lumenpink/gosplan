@@ -30,7 +30,7 @@ echo "================================================================="
 check "1. Verificando existência de rules.toml" test -f "$RULES_TOML"
 check "2. Verificando existência de locales/pt-br.toml" test -f "$LOC_FILE"
 
-check "3. Verificando as 11 regras estratégicas canônicas (GOSPLAN-001 a 011)" python3 -c '
+check "3. Verificando as 12 regras estratégicas canônicas (GOSPLAN-001 a 012)" python3 -c '
 import re
 import tomllib
 
@@ -49,9 +49,10 @@ expected_rules = {
     "GOSPLAN-009": "CI-HERMETIC-PIPELINE",
     "GOSPLAN-010": "I18N-DOCS-TOPOLOGY",
     "GOSPLAN-011": "REMOTES-AND-INBOX-QUARANTINE",
+    "GOSPLAN-012": "RED-PROOF-GATE",
 }
 
-assert len(rules) == 11, f"Contagem deve ser 11 regras estratégicas, obtido: {len(rules)}"
+assert len(rules) == 12, f"Contagem deve ser 12 regras estratégicas, obtido: {len(rules)}"
 for r_id, exp_name in expected_rules.items():
     assert r_id in rules, f"Regra {r_id} ausente"
     assert re.match(r"^GOSPLAN-\d{3}$", r_id), f"ID deve ser tridigital: {r_id}"
@@ -67,14 +68,14 @@ assert ".gost/profile.toml" in rules["GOSPLAN-010"]["script"], "GOSPLAN-010 deve
 assert "GOSTVER" not in rules["GOSPLAN-010"]["script"], "GOSPLAN-010 não deve depender de GOSTVER legado"
 '
 
-check "4. Verificando paridade em locales/pt-br.toml para 11 regras" python3 -c '
+check "4. Verificando paridade em locales/pt-br.toml para 12 regras" python3 -c '
 import tomllib
 with open("'$RULES_TOML'", "rb") as f:
     canon = tomllib.load(f).get("rules", {})
 with open("'$LOC_FILE'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
 
-assert len(loc) == 11, f"Locale pt-br deve conter 11 regras, obtido: {len(loc)}"
+assert len(loc) == 12, f"Locale pt-br deve conter 12 regras, obtido: {len(loc)}"
 for r_id in canon.keys():
     assert r_id in loc, f"Regra {r_id} ausente no locale"
     assert "description" in loc[r_id], f"description ausente em {r_id} no locale"

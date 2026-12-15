@@ -1,5 +1,5 @@
 # GOSPLAN v1.1.0 — Regras Estratégicas (rules.toml)
-# Tier 2: Diretrizes Estratégicas Plurianuais (11 Regras Canônicas)
+# Tier 2: Diretrizes Estratégicas Plurianuais (12 Regras Canônicas)
 
 [rules.GOSPLAN-001]
 name = "TICKET-REQUIRED-BEFORE-ACTION"
@@ -220,3 +220,38 @@ return true
 '''
 [rules.GOSPLAN-011.messages]
 ERR_REMOTE_MIRROR_PUSH_ACTIVE = "External mirror remote '{remote}' must have push URL disabled (quarantine policy)"
+
+[rules.GOSPLAN-012]
+name = "RED-PROOF-GATE"
+severity = "error"
+scope = "git-history"
+docs_url = "https://gosplan.2lp.in/1.1.0/rules/GOSPLAN-012"
+description = "Full-cycle branches (feat, fix, perf, refactor) with a Phase 5 commit must contain an earlier Phase 4 (red proof) commit for the same ticket"
+script = '''
+local branch = gost.git_branch() or ""
+local ttype, tid = branch:match("^([a-z]+)/(%d+)%-")
+if not ttype then
+    return true
+end
+local full = { feat = true, fix = true, perf = true, refactor = true }
+if not full[ttype] then
+    return true
+end
+local commits = gost.git_commits(200)
+local has_ph4, has_ph5 = false, false
+for _, c in ipairs(commits) do
+    local h = c.header or ""
+    if h:match("%(ref #" .. tid .. " %- ph4%)") then
+        has_ph4 = true
+    end
+    if h:match("%(ref #" .. tid .. " %- ph5%)") then
+        has_ph5 = true
+    end
+end
+if has_ph5 and not has_ph4 then
+    return false, "ERR_RED_PROOF_MISSING", { branch = branch }
+end
+return true
+'''
+[rules.GOSPLAN-012.messages]
+ERR_RED_PROOF_MISSING = "Branch '{branch}' has a Phase 5 commit without a prior Phase 4 red-proof commit for the same ticket"

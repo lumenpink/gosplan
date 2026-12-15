@@ -55,3 +55,8 @@ ERR_I18N_TOPOLOGY_INVALID = "Topologia de documentação multilíngue viola o pa
 description = "Forja primária canônica única; espelhos remotos com push bloqueado e contribuições de terceiros quarentenadas em inbox/"
 [rules.GOSPLAN-011.messages]
 ERR_REMOTE_MIRROR_PUSH_ACTIVE = "O espelho remoto '{remote}' deve ter a URL de push bloqueada (política de quarentena)"
+
+[rules.GOSPLAN-012]
+description = "Portão da prova de vermelho: branches de ciclo completo (feat, fix, perf, refactor) com commit de Fase 5 exigem commit de Fase 4 anterior do mesmo ticket"
+[rules.GOSPLAN-012.messages]
+ERR_RED_PROOF_MISSING = "A branch '{branch}' possui commit de Fase 5 sem commit anterior de Fase 4 (prova de vermelho) do mesmo ticket"

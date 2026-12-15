@@ -36,10 +36,10 @@ Aplica-se a qualquer alteração de código de produção, novas capacidades fun
 1. **Fase 1 (Ticket):** Abertura prévia do ticket na forja documentando contexto e requisitos.
 2. **Fase 2 (Branch):** Criação de branch dedicada isolada vinculada ao ID do ticket (`<tipo>/<id>-<descricao>`).
 3. **Fase 3 (Doc/Spec):** Atualização da documentação viva e permanente do repositório (`docs/` e `README.md`) refletindo o novo estado ou capacidade pretendida, antes de qualquer código de produção. É estritamente vedada a criação de arquivos incrementais efêmeros de especificação por ticket no sistema de arquivos do repositório (ex.: `docs/specs/<id>-...md`). A especificação técnica contextual do ticket é registrada no corpo do commit da Fase 3 (`ref #<id> - ph3`) e como comentário oficial no ticket na forja.
-4. **Fase 4 (Red Test):** Criação de teste automatizado comprovadamente falho que ateste a ausência da funcionalidade.
+4. **Fase 4 (Red Test):** Criação de teste automatizado comprovadamente falho que ateste a ausência da funcionalidade. A **prova de vermelho é portão mecânico**: o teste novo DEVE ser executado contra o código anterior à mudança e DEVE falhar, com o vermelho comprovado e registrado. A prova é executada pelo Maestro (`cccp`) no commit da Fase 4 e **repetida na esteira de CI**; sem ela, o ciclo não avança para a Fase 5. **Teste sem asserção não conta**: não produz vermelho válido nem conta para a cobertura.
 5. **Fase 5 (Green Implement):** Implementação do código estritamente necessário para fazer os testes passarem.
 6. **Fase 6 (Refactor):** Melhoria da legibilidade, performance e desacoplamento com testes 100% verdes.
-7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida.
+7. **Fase 7 (Mutation Test):** Execução de testes de mutação para aferir que os testes quebram se a lógica for corrompida. A Fase 7 é **obrigatória para `fix` e para código de domínio**; nos demais casos do ciclo completo, é condicional.
 8. **Fase 8 (Fast Local Hygiene):** Execução de formatadores determinísticos (`fmt --check`) e linters estáticos (`-D warnings`).
 9. **Fase 9 (Finish & Close):** Commit de encerramento contendo o Laudo Textual obrigatório estruturado (`[Summary]:` [ou `[Resumo]:`], `[Solution]:` [ou `[Solução]:`], `[Rejected Decisions]:` [ou `[Decisões Recusadas]:`] detalhando trade-offs e alternativas descartadas, `[Validation]:` [ou `[Validação]:`]) com teto de $\ge 15$ linhas e tag `(closes #<id> - ph9)`, merge na branch canônica e fechamento da issue na forja com a postagem integral do Laudo.
 
@@ -56,6 +56,7 @@ Aplica-se a tarefas de manutenção de repositório, bumps de dependências, atu
 1. **Fase de Abertura:** Abertura do ticket na forja e checkout da branch vinculada (`chore/<id>-...`, `ci/<id>-...`, `build/<id>-...`).
 2. **Fase de Execução:** Alteração dos manifestos, dependências ou scripts (commits com convenção padrão `chore: ... (ref #<id>)` sem obrigatoriedade de numeração de fases intermediárias `ph3..ph7`).
 3. **Fase de Conclusão:** Encerramento direto via `(closes #<id>)` ou `(closes #<id> - chore)` com Laudo de Encerramento objetivo e merge na branch canônica.
+4. **Exceção Delimitada (sem ticket, sem branch):** Em delimitação expressa à antecedência de ticket do §2, commits dos tipos `chore`, `ci` e `build` PODEM ser feitos **diretamente na `main`, sem ticket e sem branch**, desde que cumpram cumulativamente: (a) tratar-se de correção pequena; e (b) não envolver nenhum código de produto — apenas arquivos de configuração, documentação, CI ou build. É a mesma exceção da Cláusula 7 do §5.1 da GOST, da qual esta tipologia não diverge. Fora dessas condições, `chore`, `ci` e `build` seguem o ciclo administrativo com ticket e branch, como acima.
 
 ### 3.4 Vinculação aos Escopos de Regras
 Os portões de qualidade das regras da governança interceptam os ciclos conforme seu escopo canônico:
@@ -148,7 +149,7 @@ Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas
 
 ---
 
-## 10. Catálogo Canônico de Diretrizes Estratégicas (GOSPLAN-001 a GOSPLAN-011)
+## 10. Catálogo Canônico de Diretrizes Estratégicas (GOSPLAN-001 a GOSPLAN-012)
 
 | ID | Nome Canônico | Escopo | Descrição Sumária |
 | :--- | :--- | :--- | :--- |
@@ -163,3 +164,4 @@ Para mitigar quebras silenciosas e garantir resiliência e fail-fast em sistemas
 | **GOSPLAN-009** | `CI-HERMETIC-PIPELINE` | `project` | Esteira de CI unificada e hermética em `.forgejo/workflows/ci.yml`. |
 | **GOSPLAN-010** | `I18N-DOCS-TOPOLOGY` | `project` | Topologia multilíngue em subdiretórios `/<lang>/` para documentação internacionalizada. |
 | **GOSPLAN-011** | `REMOTES-AND-INBOX-QUARANTINE` | `project` | Forja canônica única, push desativado em mirrors e quarentena de branches em `inbox/`. |
+| **GOSPLAN-012** | `RED-PROOF-GATE` | `git-history` | Portão da prova de vermelho: branch de ciclo completo (`feat`, `fix`, `perf`, `refactor`) com commit de Fase 5 exige commit de Fase 4 anterior do mesmo ticket; teste sem asserção não produz vermelho válido. |
