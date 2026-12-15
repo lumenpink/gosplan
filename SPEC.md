@@ -114,12 +114,15 @@ Os tipos envolvidos — épico, ticket agregador e ticket secundário — estão
 
 ## 4. O Protocolo do Dia Zero (Gênese / Ticket #1)
 
-A gênese de qualquer novo projeto no ecossistema obedece ao seguinte rito canônico:
-1. **Passo 1:** Criação do repositório remoto vazio na forja.
-2. **Passo 2:** Abertura imediata do Ticket #1 (`chore(init): constituir anatomia inicial e genesis do repositorio`).
-3. **Passo 3:** Clone local e checkout da branch `chore/1-...`.
-4. **Passo 4:** Criação da anatomia essencial (`README.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`).
-5. **Passo 5:** Fechamento via Fase 9 com Laudo Textual e merge na branch principal (`main`).
+A gênese de qualquer novo projeto no ecossistema obedece ao seguinte rito canônico, em **3 passos, nesta ordem e sem inversão**. Os critérios normativos de criação (quando um projeto ganha repo próprio, conteúdo mínimo do ticket de inauguração, enquadramento de arquétipo) são os da GOST (§5.5); este é o rito estratégico que os executa:
+
+1. **Passo 1 — Forja:** Criação do repositório remoto vazio na forja.
+2. **Passo 2 — Ticket de inauguração:** Abertura do Ticket #1 (`chore(init): constituir anatomia inicial e genesis do repositorio`) com a descrição do aplicativo — o que é, para quem, o que não é —, o arquétipo de porte declarado e a licença pretendida, conforme o conteúdo mínimo da GOST (§5.5). O ticket de inauguração é o #1 e **precede qualquer arquivo**.
+3. **Passo 3 — `gossnab new`:** Quem executa a gênese é o `gossnab new`, com parâmetros obrigatórios: nome do repositório, forja e norma/perfil. **Antes de qualquer ação**, ele verifica se o ticket de inauguração já existe na forja (por padrão o #1; parâmetro opcional para outro número, caso de especificação ou tickets criados antes, conferindo existência e estado aberto) — se não existir, **aborta sem criar nada**. Existindo, o `gossnab new` faz o `init` e executa o `cccp start 1`, abrindo o ciclo do ticket #1; só então nasce a anatomia essencial (`README.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `.gitignore`, `.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`), já dentro do ciclo, na branch do ticket #1. Fechamento via Fase 9 com Laudo Textual e merge na branch principal (`main`).
+
+**Proibição expressa:** é vedado gravar qualquer arquivo — de anatomia, de código ou de documentação — antes do `cccp start 1` do Passo 3. Anatomia nascida fora do ciclo é não conformidade do rito, não variação legítima.
+
+**Conferência aplicável a um repo novo:** o ticket #1 existe e é anterior ao primeiro commit de arquivo do repositório; o primeiro ciclo aberto é o do ticket #1.
 
 ---
 
