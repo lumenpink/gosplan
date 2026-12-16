@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Documentation
+- **spec:** cascata de versões da revisão 2026-12 — GOSPLAN 1.2.0 herdando a GOST 3.2.0, snapshot `site/1.2.0` e `UPGRADE.md` encadeado (`replaces` 1.1.0, `valid_since` 1.0.0) (ref lumen/gost#55)
 - **spec:** rito estratégico dos tipos de ticket — atômico, agregador, secundário, épico e branch permanente (nova §3.5) (closes #19)
 - **spec:** tipologia de ciclos atualizada — exceção chore/ci/build sem ticket (§3.3), Fase 7 obrigatória para fix e domínio e prova de vermelho como portão (§3.1), nova regra GOSPLAN-012 (§10) (closes #15)
 - **spec:** arquétipos por porte Yoju, Honju e Daikaju registrados na estratégia (nova §3.6) (closes #16)
