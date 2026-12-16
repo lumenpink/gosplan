@@ -63,7 +63,7 @@ for r_id, exp_name in expected_rules.items():
     assert scope in ["commit-msg", "project", "pre-push", "git-history"], f"Escopo inválido: {scope} em {r_id}"
     assert "script" in r_data, f"Script ausente em {r_id}"
     assert "gost." in r_data["script"], f"Script deve chamar gost.* em {r_id}"
-    assert "https://gosplan.2lp.in/1.1.0/rules/" in r_data.get("docs_url", ""), f"docs_url deve apontar para 1.1.0 em {r_id}"
+    assert "https://gosplan.2lp.in/1.2.0/rules/" in r_data.get("docs_url", ""), f"docs_url deve apontar para 1.2.0 em {r_id}"
 assert ".gost/profile.toml" in rules["GOSPLAN-010"]["script"], "GOSPLAN-010 deve ler .gost/profile.toml"
 assert "GOSTVER" not in rules["GOSPLAN-010"]["script"], "GOSPLAN-010 não deve depender de GOSTVER legado"
 '
