@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.1.1] - 2026-12-16
+
+### Documentation
+- rito do dia zero atualizado (closes #20 - ph9)
+- rito do dia zero atualizado forja ticket de inauguracao gossnab new (ref #20 - ph3)
+- detalhar o rito de epicos e subtickets (closes #17 - ph9)
+- detalhar o rito de epicos e subtickets na camada estrategica (ref #17 - ph3)
+- reclassificar as severidades do catalogo (closes #18 - ph9)
+- reclassificar as severidades do catalogo conforme a diretriz em camadas (ref #18 - ph3)
+- registrar os arquetipos na estrategia (closes #16 - ph9)
+- registrar os arquetipos yoju honju e daikaju na estrategia (ref #16 - ph3)
+- atualizar a tipologia de ciclos (closes #15 - ph9)
+- atualizar a tipologia de ciclos excecao chore fase 7 obrigatoria e prova de vermelho (ref #15 - ph3)
+- rito estrategico dos tipos de ticket (closes #19 - ph9)
+- rito estrategico dos tipos de ticket (ref #19 - ph3)
+
+### Maintenance
+- cascata de versões — GOSPLAN 1.2.0 (elo GOSPLAN do lumen/gost#55)' (#28) from chore/gost55-cascata-gosplan-1-2-0 into main
+- cascata de versoes: GOSPLAN 1.2.0 herdando GOST 3.2.0, snapshot site/1.2.0 e UPGRADE.md encadeado (ref lumen/gost#55)
+- rito do Dia Zero atualizado (closes #20)' (#27) from docs/20-rito-do-dia-zero-atualizado-forja-ticket-de-inaugurac into main
+- detalhar o rito de épicos e subtickets (closes #17)' (#26) from docs/17-detalhar-o-rito-de-epicos-e-subtickets-na-camada-estrate into main
+- reclassificar as severidades do catálogo (closes #18)' (#25) from docs/18-reclassificar-as-severidades-do-catalogo-de-regras-do-gosplan-conforme-a-diretriz-em-camadas into main
+- registrar os arquétipos Yoju, Honju e Daikaju na estratégia (closes #16)' (#24) from docs/16-registrar-os-arquetipos-yoju-honju-e-daikaju-na-estrate into main
+- atualizar a tipologia de ciclos (closes #15)' (#23) from docs/15-atualizar-a-tipologia-de-ciclos-excecao-chore-fase-7-obrigato into main
+- rito estratégico dos tipos de ticket (closes #19)' (#22) from docs/19-rito-estrategico-dos-tipos-de-ticket-atomico-agregador-secunda into main
+- deploy-site somente em tag v* (lumen/gost#57)' (#21) from ci/gost57-deploy-site-so-tag into main
+- deploy-site somente em tag v* (ref lumen/gost#57)
+
 ## [Unreleased]
 
 ### Documentation
