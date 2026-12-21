@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2] - 2026-12-21
+
+### Maintenance
+- cascata de versões — GOSPLAN 1.3.0 (elo GOSPLAN do lumen/gost#106)' (#34) from chore/gost106-cascata-gosplan-1-3-0 into main
+- atualizar testes de versao para GOSPLAN 1.3.0 (ref lumen/gost#106 - ph8)
+- cascata de versoes: GOSPLAN 1.3.0 herdando GOST 3.3.0, snapshot site/1.3.0 e UPGRADE.md encadeado (ref lumen/gost#106)
+- espelho de checks no GitHub, molde do lumen/gost#104 (ref lumen/gost#106)
+
 ## [0.1.1] - 2026-12-16
 
 ### Documentation
